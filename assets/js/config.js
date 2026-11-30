@@ -110,24 +110,24 @@ window.EST_CONFIG = {
       'Hola, bienvenido a Easy Shopping Trade Co. (CF). Te ayudamos a cotizar productos de 1688 en tu moneda local con ruta marítima DDP hacia Latinoamérica y España, o a validar fábricas en China. ¿Qué producto quieres analizar?',
     quickPrompts: [
       {
-        label: '¿Por qué ruta marítima DDP?',
+        label: '¿Cuánto tarda una operación completa?',
         reply:
-          'La ruta marítima consolidada DDP es la forma más inteligente de multiplicar tu capital: reduce drásticamente el costo por unidad frente al flete aéreo, incluye consolidación en bodega en China y entrega puerta a puerta sin sorpresas aduaneras.',
+          'Compra y envío marítimo puerta a puerta: 45 a 60 días. Venta del inventario: ~1 mes. En unos 3 meses completas toda la operación con tu ganancia.',
       },
       {
-        label: '¿Validan proveedores de 1688?',
+        label: '¿Puede importar una persona natural?',
         reply:
-          'Sí. Aunque hoy puedas pagar en 1688 con tarjeta, el riesgo real en tecnología son los revendedores y lotes defectuosos. Validamos la fábrica en China, inspeccionamos la mercancía antes de embarcar y consolidamos tus pedidos.',
+          'Sí, cualquier persona natural puede importar sin necesidad de empresa registrada. Consolidamos tu carga en contenedores semanales de 40 pies y entregamos puerta a puerta.',
       },
       {
-        label: 'Envíos a LATAM y España',
+        label: '¿Cómo protegen mi dinero en China?',
         reply:
-          'Operamos carga consolidada marítima desde China hacia Colombia, México, Chile, Perú, Argentina y España. Prueba la Calculadora 1688 en tu moneda local para ver el costo total puesto en destino.',
+          'Verificamos la fábrica real, hacemos inspección con foto y video en nuestra bodega y pedimos tu aceptación antes de embarcar. Si hay fallas, devolvemos directo al fabricante en China.',
       },
     ],
   },
 
-  // 7. SERVICIOS DE CONSULTORÍA B2B (TAB 2 DEL MÓDULO HÍBRIDO)
+  // 7. ACOMPAÑAMIENTO Y COMPRA DIRECTA (TAB 2 DEL MÓDULO HÍBRIDO)
   consultingServices: [
     {
       code: 'SVC.01',
@@ -135,15 +135,15 @@ window.EST_CONFIG = {
       tag: 'Cero Revendedores',
       description:
         'Verificamos licencias comerciales chinas, capacidad real de producción y trazabilidad de fabricantes en Shenzhen, Dongguan, Guangzhou y Yiwu antes de que gires capital.',
-      specs: ['Verificación legal AMR en China', 'Evidencia fotográfica y video en planta', 'Comparativa directa con fabricantes'],
+      specs: ['Verificación real de licencia y planta en China', 'Evidencia fotográfica y video en planta', 'Comparativa directa con fabricantes'],
     },
     {
       code: 'SVC.02',
-      title: 'Control de Calidad Técnico (QC)',
-      tag: 'Hardware & Electrónica',
+      title: 'Inspección con Foto y Video en China',
+      tag: 'Aprobación Antes de Embarcar',
       description:
-        'Pruebas de encendido, voltaje, baterías de litio, empaque y especificaciones técnicas en nuestra bodega de China para evitar pérdidas al recibir tu mercancía.',
-      specs: ['Pruebas funcionales por muestreo AQL', 'Inspección pre-embarque con reporte', 'Retención de lotes defectuosos en origen'],
+        'Revisamos encendido, funcionamiento, calidad y empaque en nuestra bodega en China. Recibes foto y video para tu aprobación antes de embarcar; si hay fallas, lo devolvemos directo al fabricante.',
+      specs: ['Inspección con foto y video en nuestra bodega', 'Tu aceptación obligatoria antes de embarcar', 'Devolución directa al proveedor si hay fallas'],
     },
     {
       code: 'SVC.03',
@@ -159,7 +159,7 @@ window.EST_CONFIG = {
       tag: 'China → LATAM & España',
       description:
         'Reunimos pedidos de múltiples proveedores de 1688 en una sola carga marítima optimizada y entregamos puerta a puerta con nacionalización incluida.',
-      specs: ['Ruta marítima de máxima rentabilidad', 'Consolidación multi-proveedor en China', 'Costo cerrado antes de embarcar'],
+      specs: ['Compra y envío puerta a puerta en 45 a 60 días', 'Cualquier persona natural puede importar', 'Consolidación multi-proveedor y costo cerrado'],
     },
   ],
 
@@ -192,7 +192,7 @@ window.EST_CONFIG = {
       takeaways: [
         'Configuración rápida de la app de 1688 en español.',
         'Uso estratégico de búsqueda por imagen para saltar intermediarios.',
-        'Cómo comparar rangos de precio por volumen (MOQ) y variables.',
+        'Cómo comparar rangos de precio por volumen (cantidad mínima) y variables.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod2.mp4',
       youtubeEmbedUrl: '',
@@ -208,7 +208,7 @@ window.EST_CONFIG = {
       takeaways: [
         'Lectura de antigüedad, sello de fábrica verificada y tasa de recompra.',
         'Por qué en electrónica y baterías las fotos del catálogo no son garantía.',
-        'Protocolo de inspección técnica pre-embarque (QC) en China.',
+        'Inspección con foto y video, tu aprobación previa y devolución al fabricante si hay fallas.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod3.mp4',
       youtubeEmbedUrl: '',

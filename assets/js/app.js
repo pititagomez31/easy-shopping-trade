@@ -360,7 +360,7 @@
         progress: 0.36,
         speed: 0.0013,
         zone: 'Océano Pacífico Ecuatorial · En tránsito',
-        cargo: 'Consolidado semanal: Hardware B2B, electrónica y comercial · 21 importadores.',
+        cargo: 'Consolidado semanal: Tecnología, electrónica y línea comercial · 21 importadores.',
         nextCutoff: getNextWeeklyCutoff(2, 'Próximo zarpe semanal'),
         spaceLeft: '4.5 m³ libres',
       },
@@ -1254,9 +1254,12 @@
           </div>
           <span class="chip chip-accent mono">MÓDULO ${active.number} · ${active.duration}</span>
           <h3 style="margin:0.75rem 0 0.35rem;font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;">${active.title}</h3>
-          <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">
-            Listo para tu video de HeyGen (<code class="mono" style="color:var(--accent-light);">${active.videoSrc}</code>)
+          <p style="margin:0 0 0.85rem;font-size:0.84rem;color:var(--text-secondary);">
+            Cápsula práctica del Sistema 1688 · Mira nuestras clases y casos en nuestro canal oficial.
           </p>
+          <a href="${CONFIG.contact.youtubeUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-auto-sm btn-sm">
+            Ver clases en YouTube →
+          </a>
         </div>
       `;
 
@@ -1433,7 +1436,7 @@
                 <span class="chip chip-accent" style="align-self:flex-start;">${t.category}</span>
                 <div>
                   <p style="margin:0 0 0.5rem;font-size:0.93rem;font-weight:600;color:#fff;line-height:1.42;">${t.quote}</p>
-                  <span style="font-size:0.72rem;color:var(--text-muted);">Video listo: <code class="mono">${t.videoSrc}</code></span>
+                  <span style="font-size:0.74rem;color:var(--emerald-400);font-weight:600;">✓ Caso verificado · Comunidad Compra Fácil (+5.000)</span>
                 </div>
               </div>
               <button
@@ -1441,6 +1444,7 @@
                 class="mute-toggle-btn"
                 data-mute-target="${t.id}"
                 aria-label="Activar o silenciar audio del testimonio"
+                style="display:none;"
               >
                 ${ICONS.muted}
               </button>
@@ -1462,6 +1466,8 @@
         vid.classList.add('is-ready');
         const fb = grid.querySelector(`[data-fallback-for="${id}"]`);
         if (fb) fb.style.background = 'linear-gradient(180deg, transparent 55%, rgba(7,8,10,0.88) 100%)';
+        const btn = grid.querySelector(`[data-mute-target="${id}"]`);
+        if (btn) btn.style.display = 'grid';
       });
     });
 
@@ -1656,7 +1662,7 @@
         if (modeTitle) {
           modeTitle.textContent =
             state.b2bMode === 'validacion'
-              ? 'Auditamos la fábrica real en 1688 / China, verificamos especificaciones técnicas y evitamos revendedores.'
+              ? 'Verificamos la fábrica real en 1688 / China, revisamos calidad con foto y video antes de embarcar y evitamos revendedores.'
               : 'Recibe cotización cerrada de Ruta Marítima Consolidada DDP hasta Latinoamérica o España sin sorpresas aduaneras.';
         }
       });
@@ -1676,7 +1682,7 @@
       const details = form.querySelector('#b2b-details').value.trim();
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando solicitud B2B...';
+      submitBtn.textContent = 'Enviando tu solicitud...';
 
       const payload = {
         tipo_formulario: state.b2bMode === 'validacion' ? 'b2b_validacion_proveedor' : 'b2b_cotizacion_maritima_ddp',
@@ -1706,7 +1712,7 @@
         feedback.textContent = 'No pudimos conectar con el servidor. Escríbenos directo por WhatsApp.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Solicitar Análisis B2B Ahora';
+        submitBtn.textContent = 'Solicitar Análisis Gratis Ahora';
       }
     });
   }
@@ -1749,11 +1755,22 @@
       if (micBtn) micBtn.classList.toggle('is-listening', nextMode === 'listening');
     }
 
-    function appendMessage(role, text) {
+    function appendMessage(role, text, waText) {
       if (!transcriptEl) return;
       const bubble = document.createElement('div');
       bubble.className = `chat-bubble ${role}`;
       bubble.textContent = text;
+      if (waText) {
+        const br = document.createElement('br');
+        const waLink = document.createElement('a');
+        waLink.href = buildWhatsAppLink(waText);
+        waLink.target = '_blank';
+        waLink.rel = 'noopener';
+        waLink.className = 'chat-wa-cta';
+        waLink.textContent = 'Enviar esta consulta por WhatsApp ahora →';
+        bubble.appendChild(br);
+        bubble.appendChild(waLink);
+      }
       transcriptEl.appendChild(bubble);
       transcriptEl.scrollTop = transcriptEl.scrollHeight;
     }
@@ -1764,11 +1781,15 @@
 
       const reply =
         presetReply ||
-        'Excelente. Puedes pegar tu enlace de 1688 en la Calculadora Marítima arriba para ver el costo puesto en tu moneda local (COP, MXN, CLP, PEN, ARS, USD o EUR), o enviarnos el detalle en el formulario B2B.';
+        'Excelente. Puedes pegar tu enlace de 1688 en la Calculadora Marítima arriba para ver el costo puesto en tu moneda local, enviarnos el detalle en el formulario de cotización o hablar directo con nuestro equipo en China.';
 
       setTimeout(() => {
         setMode('speaking', 'EQUIPO EN LÍNEA');
-        appendMessage('ai', reply);
+        appendMessage(
+          'ai',
+          reply,
+          presetReply ? '' : `Hola Easy Shopping, tengo esta consulta desde la web: ${userText}`
+        );
         setTimeout(() => {
           if (avatarState.mode === 'speaking') setMode('idle', 'ASESORÍA 1688 · EN LÍNEA');
         }, 3200);
@@ -1912,6 +1933,75 @@
   }
 
   // ==========================================================================
+  // 12. MODAL LEGAL (PRIVACIDAD Y TÉRMINOS DE USO)
+  // ==========================================================================
+
+  function initLegalModal() {
+    const backdrop = document.getElementById('legal-modal');
+    const closeBtn = document.getElementById('legal-modal-close');
+    const titleEl = document.getElementById('legal-modal-title');
+    const bodyEl = document.getElementById('legal-modal-body');
+    if (!backdrop || !titleEl || !bodyEl) return;
+
+    const DOCS = {
+      privacy: {
+        title: 'Política de Privacidad',
+        html: `
+          <p style="margin:0 0 0.75rem;">
+            En <strong style="color:#fff;">Easy Shopping Trade Co. (CF)</strong> protegemos tu información personal. Los datos que envías en los formularios (nombre, WhatsApp, correo electrónico y enlaces o detalles de compra) se utilizan exclusivamente para:
+          </p>
+          <ul class="takeaways-list" style="margin:0 0 0.9rem;">
+            <li>Enviarte los desgloses en PDF y enlaces directos solicitados de 1688.com.</li>
+            <li>Verificar fábricas en China, elaborar cotizaciones marítimas puerta a puerta y coordinar asesoría directa.</li>
+            <li>Compartir actualizaciones de salidas semanales y avisos de tu consulta por WhatsApp o correo electrónico.</li>
+          </ul>
+          <p style="margin:0;">
+            No vendemos ni compartimos tu base de datos con terceros comerciales. Puedes solicitar la actualización o eliminación de tus datos en cualquier momento escribiendo a <a href="mailto:info@comprafacilenchina.com" style="color:var(--accent-light);text-decoration:underline;">info@comprafacilenchina.com</a>.
+          </p>
+        `,
+      },
+      terms: {
+        title: 'Términos de Uso',
+        html: `
+          <p style="margin:0 0 0.75rem;">
+            Easy Shopping Trade Co. (Compra Fácil en China / CF) brinda información referencial sobre precios de fabricantes en 1688.com, cálculo estimado de flete marítimo consolidado DDP y acompañamiento en China para personas naturales y comercios en Latinoamérica y España.
+          </p>
+          <ul class="takeaways-list" style="margin:0 0 0.9rem;">
+            <li>Cada operación confirmada incluye verificación de fábrica en China e inspección con foto y video en nuestra bodega para tu aceptación previa antes de embarcar.</li>
+            <li>Si se detectan fallas antes del zarpe, gestionamos la devolución directa al proveedor o fabricante en China.</li>
+            <li>Los márgenes estimados dependen del valor vigente del producto, tasa cambiaria del día y precio local de venta seleccionado por el importador.</li>
+          </ul>
+          <p style="margin:0;">
+            Para consultas operativas escríbenos a <a href="mailto:info@comprafacilenchina.com" style="color:var(--accent-light);text-decoration:underline;">info@comprafacilenchina.com</a> o vía WhatsApp oficial <strong style="color:#fff;">+86 153 0928 4441</strong>.
+          </p>
+        `,
+      },
+    };
+
+    function closeLegal() {
+      backdrop.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('[data-legal-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const doc = DOCS[btn.getAttribute('data-legal-open')];
+        if (!doc) return;
+        titleEl.textContent = doc.title;
+        bodyEl.innerHTML = doc.html;
+        backdrop.classList.add('is-open');
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLegal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeLegal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeLegal();
+    });
+  }
+
+  // ==========================================================================
   // INICIALIZACIÓN GLOBAL
   // ==========================================================================
 
@@ -1930,5 +2020,6 @@
     initLeadModal();
     initB2BForm();
     initLiveAvatarWidget();
+    initLegalModal();
   });
 })();
