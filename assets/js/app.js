@@ -406,14 +406,16 @@
     SHIPS.forEach(syncShipCoords);
 
     const CONTAINER_SVG =
-      '<svg class="globe-ship-svg" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<polygon points="3,4.2 19,2 25.5,4.2 9.5,6.6" fill="#FFE8B8"/>' +
-      '<polygon points="3,4.2 9.5,6.6 9.5,14 3,11.6" fill="#FF5000"/>' +
-      '<polygon points="9.5,6.6 25.5,4.2 25.5,11.6 9.5,14" fill="#B83507"/>' +
-      '<line x1="13" y1="6.3" x2="13" y2="13.2" stroke="#5F1904" stroke-width="1"/>' +
-      '<line x1="16.5" y1="5.8" x2="16.5" y2="12.7" stroke="#5F1904" stroke-width="1"/>' +
-      '<line x1="20" y1="5.2" x2="20" y2="12.2" stroke="#5F1904" stroke-width="1"/>' +
-      '<line x1="23.2" y1="4.7" x2="23.2" y2="11.7" stroke="#E2E8F0" stroke-width="0.9"/>' +
+      '<svg class="globe-ship-svg" viewBox="0 0 32 14" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<polygon points="2,3 8,1.8 30,3.2 24.5,4.4" fill="#FFE8B8"/>' +
+      '<polygon points="2,3 24.5,4.4 24.5,12.8 2,10.6" fill="#FF5000"/>' +
+      '<line x1="6" y1="3.4" x2="6" y2="11" stroke="#5F1904" stroke-width="0.9"/>' +
+      '<line x1="9.8" y1="3.6" x2="9.8" y2="11.4" stroke="#5F1904" stroke-width="0.9"/>' +
+      '<line x1="13.6" y1="3.8" x2="13.6" y2="11.8" stroke="#5F1904" stroke-width="0.9"/>' +
+      '<line x1="17.4" y1="4.0" x2="17.4" y2="12.1" stroke="#5F1904" stroke-width="0.9"/>' +
+      '<line x1="21.2" y1="4.2" x2="21.2" y2="12.5" stroke="#5F1904" stroke-width="0.9"/>' +
+      '<polygon points="24.5,4.4 30,3.2 30,11.2 24.5,12.8" fill="#7C2206"/>' +
+      '<line x1="27.2" y1="3.8" x2="27.2" y2="12.0" stroke="#E2E8F0" stroke-width="0.9"/>' +
       '</svg>';
 
     // Combinar puertos estáticos + contenedores en movimiento en la capa HTML 3D

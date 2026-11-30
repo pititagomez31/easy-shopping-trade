@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- CSS Neo-Industrial 1688 (Cero CDN · 60 FPS) -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261130b">
 </head>
 <body>
 
@@ -118,138 +118,148 @@
 
           <div id="globe-viz" class="globe-viz"></div>
 
-          <!-- Contenedor Marítimo 40ft 3D en primer plano (reemplaza al avión) -->
+          <!-- Contenedor Marítimo 40' High-Cube 3D en primer plano (vertical y proporcionado) -->
           <div class="hero-container-flyby" aria-hidden="true">
-            <svg class="hero-container-svg" viewBox="0 0 560 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="hero-container-svg" viewBox="0 0 600 205" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="hc-trail" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#FFE5A3" stop-opacity="0"/>
                   <stop offset="65%" stop-color="#FFE5A3" stop-opacity="0.34"/>
                   <stop offset="100%" stop-color="#FFF7DC" stop-opacity="0.72"/>
                 </linearGradient>
-                <linearGradient id="hc-roof" x1="120" y1="44" x2="495" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#C93E0B"/>
+                <linearGradient id="hc-roof" x1="54" y1="48" x2="556" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D94B14"/>
                   <stop offset="48%" stop-color="#FF9B4A"/>
-                  <stop offset="100%" stop-color="#FFF3D1"/>
+                  <stop offset="100%" stop-color="#FFF6DC"/>
                 </linearGradient>
-                <linearGradient id="hc-side" x1="88" y1="74" x2="395" y2="198" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F05A1A"/>
-                  <stop offset="56%" stop-color="#BA3608"/>
-                  <stop offset="100%" stop-color="#5F1904"/>
+                <linearGradient id="hc-side" x1="54" y1="52" x2="486" y2="176" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F25B1A"/>
+                  <stop offset="58%" stop-color="#BE3709"/>
+                  <stop offset="100%" stop-color="#6B1D05"/>
                 </linearGradient>
-                <linearGradient id="hc-door" x1="392" y1="72" x2="508" y2="188" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#6A2008"/>
-                  <stop offset="100%" stop-color="#2F0D04"/>
+                <linearGradient id="hc-door" x1="486" y1="60" x2="556" y2="176" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#702208"/>
+                  <stop offset="100%" stop-color="#310E04"/>
                 </linearGradient>
                 <linearGradient id="hc-steel" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#F8FAFC"/>
                   <stop offset="50%" stop-color="#94A3B8"/>
                   <stop offset="100%" stop-color="#E2E8F0"/>
                 </linearGradient>
-                <linearGradient id="hc-cyan-bounce" x1="90" y1="158" x2="390" y2="198" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#5CE1E6" stop-opacity="0.55"/>
-                  <stop offset="70%" stop-color="#5CE1E6" stop-opacity="0.22"/>
+                <linearGradient id="hc-cyan-bounce" x1="54" y1="124" x2="486" y2="176" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5CE1E6" stop-opacity="0.52"/>
+                  <stop offset="72%" stop-color="#5CE1E6" stop-opacity="0.22"/>
                   <stop offset="100%" stop-color="#5CE1E6" stop-opacity="0"/>
                 </linearGradient>
                 <radialGradient id="hc-shadow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#020408" stop-opacity="0.62"/>
+                  <stop offset="0%" stop-color="#020408" stop-opacity="0.58"/>
                   <stop offset="100%" stop-color="#020408" stop-opacity="0"/>
                 </radialGradient>
               </defs>
 
-              <!-- Estela orbital dorada detrás del contenedor -->
+              <!-- Estela orbital dorada detrás del contenedor 40 pies -->
               <g opacity="0.88">
-                <path d="M12 104L90 92" stroke="url(#hc-trail)" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M2 126L88 113" stroke="url(#hc-trail)" stroke-width="1.1" stroke-linecap="round" opacity="0.72"/>
-                <path d="M24 148L89 138" stroke="url(#hc-trail)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-                <path d="M36 168L92 159" stroke="url(#hc-trail)" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+                <path d="M6 66L52 68" stroke="url(#hc-trail)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M2 82L51 84" stroke="url(#hc-trail)" stroke-width="1.1" stroke-linecap="round" opacity="0.72"/>
+                <path d="M12 98L52 101" stroke="url(#hc-trail)" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+                <path d="M18 113L53 116" stroke="url(#hc-trail)" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
               </g>
 
-              <!-- Sombra atmosférica sutil debajo del contenedor -->
-              <ellipse cx="305" cy="206" rx="195" ry="20" transform="rotate(6.5 305 206)" fill="url(#hc-shadow)"/>
+              <!-- Sombra orbital sutil debajo del contenedor -->
+              <ellipse cx="322" cy="172" rx="235" ry="16" transform="rotate(4.5 322 172)" fill="url(#hc-shadow)"/>
 
               <!-- Techo corrugado superior iluminado por el sol dorado -->
-              <polygon points="90,82 222,42 504,76 390,118" fill="url(#hc-roof)" stroke="#FFF4D1" stroke-opacity="0.75" stroke-width="1"/>
-              <g stroke="#FFF8E1" stroke-opacity="0.34" stroke-width="2">
-                <line x1="118" y1="74" x2="246" y2="45"/>
-                <line x1="146" y1="78" x2="274" y2="49"/>
-                <line x1="174" y1="82" x2="302" y2="52"/>
-                <line x1="202" y1="86" x2="330" y2="56"/>
-                <line x1="230" y1="90" x2="358" y2="59"/>
-                <line x1="258" y1="94" x2="386" y2="63"/>
-                <line x1="286" y1="98" x2="414" y2="66"/>
-                <line x1="314" y1="102" x2="442" y2="70"/>
-                <line x1="342" y1="106" x2="470" y2="73"/>
-              </g>
+              <polygon points="54,51.5 150.7,47.8 556,60.3 486,68" fill="url(#hc-roof)" stroke="#FFF4D1" stroke-opacity="0.85" stroke-width="0.9"/>
 
-              <!-- Pared lateral principal corrugada en perspectiva 3D -->
-              <polygon points="90,82 390,118 390,206 90,162" fill="url(#hc-side)"/>
+              <!-- Pared lateral de 40 pies (relación largo/alto 4.79:1, estrictamente vertical) -->
+              <polygon points="54,51.5 486,68 486,176 54,123.7" fill="url(#hc-side)"/>
 
-              <!-- 14 costillas verticales de acero corrugado -->
+              <!-- 22 costillas verticales exactas de acero corrugado -->
               <g>
-                <polygon points="108,85 116,86 116,165 108,164" fill="#3A0D02" fill-opacity="0.52"/>
-                <polygon points="116,86 121,87 121,166 116,165" fill="#FFA463" fill-opacity="0.34"/>
-                <polygon points="128,87 136,88 136,168 128,167" fill="#3A0D02" fill-opacity="0.5"/>
-                <polygon points="136,88 141,89 141,169 136,168" fill="#FFA463" fill-opacity="0.32"/>
-                <polygon points="148,90 156,91 156,171 148,170" fill="#3A0D02" fill-opacity="0.5"/>
-                <polygon points="156,91 161,91.5 161,172 156,171" fill="#FFA463" fill-opacity="0.32"/>
-                <polygon points="168,92 176,93 176,174 168,173" fill="#3A0D02" fill-opacity="0.48"/>
-                <polygon points="176,93 181,94 181,175 176,174" fill="#FFA463" fill-opacity="0.3"/>
-                <polygon points="188,94.5 196,95.5 196,177 188,176" fill="#3A0D02" fill-opacity="0.48"/>
-                <polygon points="196,95.5 201,96 201,178 196,177" fill="#FFA463" fill-opacity="0.3"/>
-                <polygon points="208,97 216,98 216,180 208,179" fill="#3A0D02" fill-opacity="0.46"/>
-                <polygon points="216,98 221,98.5 221,181 216,180" fill="#FFA463" fill-opacity="0.28"/>
-                <polygon points="228,99.5 236,100.5 236,183 228,182" fill="#3A0D02" fill-opacity="0.46"/>
-                <polygon points="236,100.5 241,101 241,183.5 236,183" fill="#FFA463" fill-opacity="0.28"/>
-                <polygon points="248,102 256,103 256,186 248,184.5" fill="#3A0D02" fill-opacity="0.46"/>
-                <polygon points="256,103 261,103.5 261,186.5 256,186" fill="#FFA463" fill-opacity="0.26"/>
-                <polygon points="268,104 276,105 276,188.5 268,187.5" fill="#3A0D02" fill-opacity="0.45"/>
-                <polygon points="276,105 281,106 281,189.5 276,188.5" fill="#FFA463" fill-opacity="0.26"/>
-                <polygon points="288,106.5 296,107.5 296,191.5 288,190.5" fill="#3A0D02" fill-opacity="0.45"/>
-                <polygon points="296,107.5 301,108 301,192.5 296,191.5" fill="#FFA463" fill-opacity="0.24"/>
-                <polygon points="308,109 316,110 316,194.5 308,193.5" fill="#3A0D02" fill-opacity="0.44"/>
-                <polygon points="316,110 321,110.5 321,195 316,194.5" fill="#FFA463" fill-opacity="0.24"/>
-                <polygon points="328,111.5 336,112.5 336,197.5 328,196" fill="#3A0D02" fill-opacity="0.44"/>
-                <polygon points="336,112.5 341,113 341,198 336,197.5" fill="#FFA463" fill-opacity="0.22"/>
-                <polygon points="348,114 356,115 356,200.5 348,199" fill="#3A0D02" fill-opacity="0.44"/>
-                <polygon points="356,115 361,115.5 361,201 356,200.5" fill="#FFA463" fill-opacity="0.22"/>
-                <polygon points="368,116.5 376,117.5 376,203.5 368,202" fill="#3A0D02" fill-opacity="0.44"/>
+                <polygon points="71.3,59.2 78.8,59.4 78.8,119.7 71.3,118.8" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="78.8,59.4 83.3,59.6 83.3,120.2 78.8,119.7" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="89.1,59.8 96.6,60.1 96.6,121.9 89.1,120.9" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="96.6,60.1 101.1,60.3 101.1,122.4 96.6,121.9" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="107,60.5 114.5,60.8 114.5,124 107,123.1" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="114.5,60.8 119,61 119,124.6 114.5,124" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="124.9,61.2 132.4,61.5 132.4,126.2 124.9,125.3" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="132.4,61.5 136.9,61.7 136.9,126.7 132.4,126.2" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="142.8,61.9 150.3,62.2 150.3,128.4 142.8,127.5" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="150.3,62.2 154.8,62.4 154.8,128.9 150.3,128.4" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="160.6,62.6 168.1,62.9 168.1,130.5 160.6,129.6" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="168.1,62.9 172.6,63 172.6,131.1 168.1,130.5" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="178.5,63.3 186,63.5 186,132.7 178.5,131.8" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="186,63.5 190.5,63.7 190.5,133.2 186,132.7" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="196.4,63.9 203.9,64.2 203.9,134.8 196.4,133.9" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="203.9,64.2 208.4,64.4 208.4,135.4 203.9,134.8" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="214.2,64.6 221.7,64.9 221.7,137 214.2,136.1" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="221.7,64.9 226.2,65.1 226.2,137.5 221.7,137" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="232.1,65.3 239.6,65.6 239.6,139.2 232.1,138.3" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="239.6,65.6 244.1,65.8 244.1,139.7 239.6,139.2" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="250,66 257.5,66.3 257.5,141.3 250,140.4" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="257.5,66.3 262,66.4 262,141.9 257.5,141.3" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="267.8,66.7 275.3,67 275.3,143.5 267.8,142.6" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="275.3,67 279.8,67.1 279.8,144 275.3,143.5" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="285.7,67.3 293.2,67.6 293.2,145.7 285.7,144.8" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="293.2,67.6 297.7,67.8 297.7,146.2 293.2,145.7" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="303.6,68 311.1,68.3 311.1,147.8 303.6,146.9" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="311.1,68.3 315.6,68.5 315.6,148.4 311.1,147.8" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="321.4,68.7 328.9,69 328.9,150 321.4,149.1" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="328.9,69 333.4,69.2 333.4,150.5 328.9,150" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="339.3,69.4 346.8,69.7 346.8,152.1 339.3,151.2" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="346.8,69.7 351.3,69.9 351.3,152.7 346.8,152.1" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="357.2,70.1 364.7,70.4 364.7,154.3 357.2,153.4" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="364.7,70.4 369.2,70.5 369.2,154.9 364.7,154.3" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="375.1,70.8 382.6,71.1 382.6,156.5 375.1,155.6" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="382.6,71.1 387.1,71.2 387.1,157 382.6,156.5" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="392.9,71.4 400.4,71.7 400.4,158.6 392.9,157.7" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="400.4,71.7 404.9,71.9 404.9,159.2 400.4,158.6" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="410.8,72.1 418.3,72.4 418.3,160.8 410.8,159.9" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="418.3,72.4 422.8,72.6 422.8,161.3 418.3,160.8" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="428.7,72.8 436.2,73.1 436.2,163 428.7,162.1" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="436.2,73.1 440.7,73.3 440.7,163.5 436.2,163" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="446.5,73.5 454,73.8 454,165.1 446.5,164.2" fill="#3A0D02" fill-opacity="0.50"/>
+                <polygon points="454,73.8 458.5,73.9 458.5,165.7 454,165.1" fill="#FFA463" fill-opacity="0.28"/>
               </g>
 
               <!-- Vigas estructurales superior e inferior + rebote cian de la atmósfera -->
-              <polygon points="90,82 390,118 390,124 90,88" fill="#FF9248" fill-opacity="0.72"/>
-              <polygon points="90,156 390,200 390,206 90,162" fill="#2A0902" fill-opacity="0.85"/>
-              <polygon points="90,159 390,203 390,206.5 90,162.5" fill="url(#hc-cyan-bounce)"/>
+              <polygon points="54,51.5 486,68 486,74 54,56.5" fill="#FF9248" fill-opacity="0.76"/>
+              <polygon points="54,118.7 486,169 486,176 54,123.7" fill="#2A0902" fill-opacity="0.88"/>
+              <polygon points="54,121.8 486,173.4 486,176.4 54,124.2" fill="url(#hc-cyan-bounce)"/>
 
-              <!-- Puerta frontal derecha empotrada + 4 barras de cierre galvanizadas -->
-              <polygon points="390,118 504,76 504,162 390,206" fill="url(#hc-door)" stroke="#7C2D12" stroke-width="1"/>
-              <polygon points="397,121 497,84 497,156 397,196" fill="#3D1206" stroke="#1C0803" stroke-width="1"/>
-              <line x1="448" y1="102" x2="448" y2="176" stroke="#0F0503" stroke-width="2.2"/>
-              <!-- Barras metálicas verticales de cierre -->
+              <!-- Puerta frontal derecha vertical (alto/ancho 1.54:1) + 4 barras de cierre -->
+              <polygon points="486,68 556,60.3 556,151.6 486,176" fill="url(#hc-door)" stroke="#7C2D12" stroke-width="0.9"/>
+              <polygon points="491,72 551,65.2 551,147.6 491,170" fill="#3D1206" stroke="#1C0803" stroke-width="0.9"/>
+              <line x1="523" y1="63.9" x2="523" y2="163.1" stroke="#0F0503" stroke-width="2"/>
               <g>
-                <rect x="414" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
-                <rect x="431" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
-                <rect x="462" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
-                <rect x="479" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
+                <rect x="498" y="73.7" width="2.8" height="91.1" fill="url(#hc-steel)"/>
+                <rect x="511" y="72.2" width="2.8" height="88.1" fill="url(#hc-steel)"/>
+                <rect x="533" y="69.8" width="2.6" height="82.8" fill="url(#hc-steel)"/>
+                <rect x="545" y="68.5" width="2.6" height="79.9" fill="url(#hc-steel)"/>
+                <!-- Seguro inferior / manijas -->
+                <rect x="496" y="137" width="6.5" height="4.2" rx="0.8" fill="#1E293B"/>
+                <rect x="509" y="134" width="6.5" height="4.2" rx="0.8" fill="#1E293B"/>
+                <rect x="531" y="128" width="6.2" height="4" rx="0.8" fill="#1E293B"/>
+                <rect x="543" y="125" width="6.2" height="4" rx="0.8" fill="#1E293B"/>
               </g>
 
-              <!-- Esquineros metálicos ISO con ranuras twist-lock -->
-              <g fill="#E2E8F0" fill-opacity="0.9">
-                <polygon points="88,80 99,81 99,91 88,90"/>
-                <polygon points="88,153 99,155 99,164 88,162"/>
-                <polygon points="384,116 395,117 395,127 384,126"/>
-                <polygon points="384,196 395,197 395,207 384,206"/>
-                <polygon points="496,75 506,72 506,82 496,85"/>
-                <polygon points="496,154 506,150 506,162 496,166"/>
+              <!-- 6 esquineros metálicos ISO en las esquinas exactas -->
+              <g fill="#E2E8F0" fill-opacity="0.92">
+                <polygon points="52,50 61,50.3 61,58.5 52,58.2"/>
+                <polygon points="52,116.5 61,117.5 61,125 52,124"/>
+                <polygon points="478,67 487,67.5 487,77 478,76.5"/>
+                <polygon points="478,167 487,168 487,177.5 478,176.5"/>
+                <polygon points="549,60 558,59 558,68 549,69"/>
+                <polygon points="549,144.5 558,142.5 558,152.5 549,154.5"/>
               </g>
 
-              <!-- Rotulación corporativa lateral alineada a la perspectiva -->
-              <g transform="matrix(1 0.128 0 1 114 106)">
-                <rect x="0" y="0" width="23" height="23" rx="4.5" fill="#FFFFFF" fill-opacity="0.96"/>
-                <text x="11.5" y="16" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="11.5" fill="#D9420A">CF</text>
-                <text x="31" y="14.5" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="17" letter-spacing="0.8" fill="#FFFFFF">EASY SHOPPING</text>
-                <text x="31" y="29" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.6" letter-spacing="0.9" fill="#FFE6BA">1688 DIRECTO · CHINA → LATAM</text>
-                <text x="176" y="45" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="6.8" letter-spacing="0.7" fill="#CBD5E1">CFGU 408816-8  45G1</text>
+              <!-- Rotulación corporativa lateral alineada al contenedor de 40 pies -->
+              <g transform="matrix(1 0.082 0 1 82 72)">
+                <rect x="0" y="0" width="22" height="22" rx="4.5" fill="#FFFFFF" fill-opacity="0.96"/>
+                <text x="11" y="15.3" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="11" fill="#D9420A">CF</text>
+                <text x="30" y="14" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.8" fill="#FFFFFF">EASY SHOPPING</text>
+                <text x="30" y="28" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.2" letter-spacing="0.8" fill="#FFE6BA">40&apos; HC · 1688 DIRECTO · CHINA → LATAM</text>
+                <text x="275" y="42" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="6.8" letter-spacing="0.7" fill="#E2E8F0">CFGU 408816-8  45G1</text>
               </g>
             </svg>
           </div>
@@ -896,8 +906,8 @@
 
   <!-- Motor Globo Terráqueo 3D WebGL (Three.js / Globe.gl) + Scripts modulares -->
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.1/dist/globe.gl.min.js" defer></script>
-  <script src="assets/js/config.js?v=20261130" defer></script>
-  <script src="assets/js/products.js?v=20261130" defer></script>
-  <script src="assets/js/app.js?v=20261130" defer></script>
+  <script src="assets/js/config.js?v=20261130b" defer></script>
+  <script src="assets/js/products.js?v=20261130b" defer></script>
+  <script src="assets/js/app.js?v=20261130b" defer></script>
 </body>
 </html>

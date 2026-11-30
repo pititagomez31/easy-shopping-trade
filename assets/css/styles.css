@@ -682,11 +682,11 @@ a {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 78%;
-  max-width: 400px;
+  width: 90%;
+  max-width: 485px;
   z-index: 6;
   pointer-events: none;
-  transform: translate(-50%, -48%) rotate(-6deg);
+  transform: translate(-50%, -48%);
   transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -703,21 +703,21 @@ a {
 @keyframes containerOrbitGlide {
   0%,
   100% {
-    transform: translate3d(-6px, 5px, 0) rotate(-1.5deg);
+    transform: translate3d(-5px, 4px, 0);
   }
   50% {
-    transform: translate3d(6px, -7px, 0) rotate(1.2deg);
+    transform: translate3d(5px, -5px, 0);
   }
 }
 
 .globe-stage.is-tracking .hero-container-flyby {
   opacity: 0.14;
-  transform: translate(-50%, -118%) scale(0.72) rotate(-9deg);
+  transform: translate(-50%, -125%) scale(0.72);
 }
 
 .globe-stage.is-dragging .hero-container-flyby {
   opacity: 0.22;
-  transform: translate(-50%, -56%) scale(0.86) rotate(-7deg);
+  transform: translate(-50%, -56%) scale(0.86);
 }
 
 .globe-hud-top,
@@ -883,8 +883,8 @@ a {
 }
 
 .globe-ship-svg {
-  width: 18px;
-  height: 12px;
+  width: 24px;
+  height: 11px;
   flex-shrink: 0;
 }
 
