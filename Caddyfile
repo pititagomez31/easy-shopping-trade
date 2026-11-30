@@ -7,11 +7,17 @@
 	root * /srv
 	encode zstd gzip
 
-	# Caché larga para imágenes y assets estáticos
-	@static {
-		path /img/* /assets/*
+	# Caché larga solo para imágenes y multimedia
+	@media {
+		path /img/* /assets/media/*
 	}
-	header @static Cache-Control "public, max-age=604800"
+	header @media Cache-Control "public, max-age=604800"
+
+	# Revalidar siempre CSS y JS para reflejar cambios al instante
+	@code {
+		path /assets/css/* /assets/js/*
+	}
+	header @code Cache-Control "public, max-age=0, must-revalidate"
 
 	# Cabeceras básicas de seguridad
 	header {

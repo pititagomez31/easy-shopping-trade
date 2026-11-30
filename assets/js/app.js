@@ -77,12 +77,12 @@
 
     let mlCommissionCop = 0;
     let netMarginCop = null;
-    let roiPercent = null;
+    let profitPercent = null;
 
     if (product.marketPriceCop) {
       mlCommissionCop = product.channel === 'ml' ? product.marketPriceCop * mlCommissionRate : 0;
       netMarginCop = product.marketPriceCop - mlCommissionCop - landedCostCop;
-      roiPercent = landedCostCop > 0 ? Math.round((netMarginCop / landedCostCop) * 100) : 0;
+      profitPercent = landedCostCop > 0 ? Math.round((netMarginCop / landedCostCop) * 100) : 0;
     }
 
     return {
@@ -92,7 +92,7 @@
       landedCostCop,
       mlCommissionCop,
       netMarginCop,
-      roiPercent,
+      profitPercent,
     };
   }
 
@@ -232,13 +232,13 @@
       [39.47, -0.38],  // Valencia, España
     ];
 
-    // Doble capa por ruta: carril base luminoso + flujo animado de buques en naranja 1688
+    // Doble capa por ruta: carril base dorado suave + flujo luminoso hacia destino
     const PATHS_DATA = [
       {
         name: 'Corredor Base · Pacífico Norte',
         points: interpolateSeaPath(pacificNorthCoords, 8, 0.008),
-        color: ['rgba(255, 80, 0, 0.34)', 'rgba(255, 140, 60, 0.34)'],
-        stroke: 1.5,
+        color: ['rgba(255, 218, 145, 0.26)', 'rgba(255, 180, 76, 0.26)'],
+        stroke: 1.4,
         dashLen: 1,
         dashGap: 0,
         animTime: 0,
@@ -246,8 +246,8 @@
       {
         name: 'Corredor Base · Pacífico Sur',
         points: interpolateSeaPath(pacificSouthCoords, 8, 0.008),
-        color: ['rgba(255, 80, 0, 0.34)', 'rgba(255, 140, 60, 0.34)'],
-        stroke: 1.5,
+        color: ['rgba(255, 218, 145, 0.26)', 'rgba(255, 180, 76, 0.26)'],
+        stroke: 1.4,
         dashLen: 1,
         dashGap: 0,
         animTime: 0,
@@ -255,8 +255,8 @@
       {
         name: 'Corredor Base · Suez España',
         points: interpolateSeaPath(suezSpainCoords, 8, 0.008),
-        color: ['rgba(255, 80, 0, 0.34)', 'rgba(52, 211, 153, 0.32)'],
-        stroke: 1.5,
+        color: ['rgba(255, 218, 145, 0.26)', 'rgba(92, 225, 230, 0.26)'],
+        stroke: 1.4,
         dashLen: 1,
         dashGap: 0,
         animTime: 0,
@@ -264,8 +264,8 @@
       {
         name: 'Ningbo → Pacífico → México & Colombia',
         points: interpolateSeaPath(pacificNorthCoords, 10, 0.015),
-        color: ['#FF5000', '#FFD2A6'],
-        stroke: 2.8,
+        color: ['#FFF4D2', '#FFAE42'],
+        stroke: 2.6,
         dashLen: 0.22,
         dashGap: 0.14,
         animTime: reducedMotion ? 0 : 5600,
@@ -273,8 +273,8 @@
       {
         name: 'Guangzhou → Pacífico → Perú, Chile & Argentina',
         points: interpolateSeaPath(pacificSouthCoords, 10, 0.015),
-        color: ['#FF6A00', '#34D399'],
-        stroke: 2.8,
+        color: ['#FFE49E', '#FF7828'],
+        stroke: 2.6,
         dashLen: 0.22,
         dashGap: 0.14,
         animTime: reducedMotion ? 0 : 6400,
@@ -282,15 +282,30 @@
       {
         name: 'Ningbo / Guangzhou → Malaca → Suez → Valencia (España)',
         points: interpolateSeaPath(suezSpainCoords, 10, 0.015),
-        color: ['#FF5000', '#34D399'],
-        stroke: 2.8,
+        color: ['#FFF4D2', '#5CE1E6'],
+        stroke: 2.6,
         dashLen: 0.24,
         dashGap: 0.14,
         animTime: reducedMotion ? 0 : 5800,
       },
     ];
 
-    // Puntos densos por corredor para navegar los buques suavemente sobre el océano
+    // Rayos dorados radiales desde el Hub de China (inspirado en mapa orbital global)
+    const HUB_ARCS = [
+      { startLat: 29.87, startLng: 121.55, endLat: 19.05, endLng: -104.32, alt: 0.28, delay: 0.05 }, // Manzanillo MX
+      { startLat: 29.87, startLng: 121.55, endLat: 3.88, endLng: -77.07, alt: 0.34, delay: 0.18 },   // Buenaventura CO
+      { startLat: 22.8, startLng: 113.6, endLat: -12.05, endLng: -77.14, alt: 0.32, delay: 0.31 },  // Callao PE
+      { startLat: 22.8, startLng: 113.6, endLat: -33.04, endLng: -71.62, alt: 0.34, delay: 0.44 },  // Valparaíso CL
+      { startLat: 22.8, startLng: 113.6, endLat: -34.6, endLng: -58.38, alt: 0.34, delay: 0.57 },   // Buenos Aires AR
+      { startLat: 22.8, startLng: 113.6, endLat: 39.47, endLng: -0.38, alt: 0.24, delay: 0.12 },    // Valencia ES
+      { startLat: 29.87, startLng: 121.55, endLat: 8.98, endLng: -79.52, alt: 0.31, delay: 0.68 },  // Panamá
+      { startLat: 29.87, startLng: 121.55, endLat: 25.76, endLng: -80.19, alt: 0.3, delay: 0.79 },  // Miami
+      { startLat: 22.8, startLng: 113.6, endLat: 51.92, endLng: 4.48, alt: 0.23, delay: 0.24 },     // Rotterdam
+      { startLat: 22.8, startLng: 113.6, endLat: -23.96, endLng: -46.33, alt: 0.33, delay: 0.48 },  // Santos BR
+      { startLat: 22.8, startLng: 113.6, endLat: -33.87, endLng: 151.21, alt: 0.16, delay: 0.61 },  // Sídney
+    ];
+
+    // Puntos densos por corredor para navegar los contenedores suavemente sobre el océano
     const routePacNorthPts = interpolateSeaPath(pacificNorthCoords, 16, 0.022);
     const routePacSouthPts = interpolateSeaPath(pacificSouthCoords, 16, 0.022);
     const routeSuezSpainPts = interpolateSeaPath(suezSpainCoords, 16, 0.022);
@@ -308,7 +323,7 @@
       return `${labelPrefix}: ${formatted}`;
     }
 
-    // 5 Buques Portacontenedores activos en salidas semanales (estilo FlightRadar marítimo)
+    // 5 Contenedores consolidados activos en salidas semanales (tracking marítimo en vivo)
     const SHIPS = [
       {
         kind: 'ship',
@@ -358,7 +373,7 @@
         progress: 0.71,
         speed: 0.0011,
         zone: 'Pacífico Sur · Rumbo a Callao / Valparaíso',
-        cargo: 'Consolidado semanal: Equipos OEM y línea comercial · 15 importadores.',
+        cargo: 'Consolidado semanal: Productos con tu marca o sin marca y línea comercial · 15 importadores.',
         nextCutoff: getNextWeeklyCutoff(2, 'Próximo zarpe semanal'),
         spaceLeft: '5.1 m³ libres',
       },
@@ -390,22 +405,22 @@
 
     SHIPS.forEach(syncShipCoords);
 
-    const SHIP_SVG =
+    const CONTAINER_SVG =
       '<svg class="globe-ship-svg" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M2 10.5H26L23.5 14.5H4.5L2 10.5Z" fill="#E4E4E7"/>' +
-      '<rect x="5" y="6.2" width="4.4" height="3.8" rx="0.6" fill="#FF5000"/>' +
-      '<rect x="10" y="6.2" width="4.4" height="3.8" rx="0.6" fill="#FF8C38"/>' +
-      '<rect x="15" y="6.2" width="4.4" height="3.8" rx="0.6" fill="#34D399"/>' +
-      '<rect x="7.5" y="2.8" width="4.2" height="3" rx="0.5" fill="#FF6A00"/>' +
-      '<rect x="12.3" y="2.8" width="4.2" height="3" rx="0.5" fill="#F8FAFC"/>' +
-      '<path d="M20.2 3.5H23V10H20.2V3.5Z" fill="#FFFFFF"/>' +
+      '<polygon points="3,4.2 19,2 25.5,4.2 9.5,6.6" fill="#FFE8B8"/>' +
+      '<polygon points="3,4.2 9.5,6.6 9.5,14 3,11.6" fill="#FF5000"/>' +
+      '<polygon points="9.5,6.6 25.5,4.2 25.5,11.6 9.5,14" fill="#B83507"/>' +
+      '<line x1="13" y1="6.3" x2="13" y2="13.2" stroke="#5F1904" stroke-width="1"/>' +
+      '<line x1="16.5" y1="5.8" x2="16.5" y2="12.7" stroke="#5F1904" stroke-width="1"/>' +
+      '<line x1="20" y1="5.2" x2="20" y2="12.2" stroke="#5F1904" stroke-width="1"/>' +
+      '<line x1="23.2" y1="4.7" x2="23.2" y2="11.7" stroke="#E2E8F0" stroke-width="0.9"/>' +
       '</svg>';
 
-    // Combinar puertos estáticos + buques en movimiento en la capa HTML 3D
+    // Combinar puertos estáticos + contenedores en movimiento en la capa HTML 3D
     const PORT_MARKERS = PORTS.map((p) => ({ ...p, kind: 'port' }));
     const ALL_HTML_MARKERS = [...PORT_MARKERS, ...SHIPS];
 
-    // Tarjeta de telemetría FlightRadar de contenedores
+    // Tarjeta de telemetría de tracking de contenedores
     const shipCard = document.getElementById('ship-radar-card');
     const shipCardCode = document.getElementById('ship-card-code');
     const shipCardName = document.getElementById('ship-card-name');
@@ -430,6 +445,7 @@
 
     function openShipCard(ship) {
       selectedShip = ship;
+      stage.classList.add('is-tracking');
       SHIPS.forEach((s) => {
         if (s._el) s._el.classList.toggle('is-selected', s.id === ship.id);
       });
@@ -449,11 +465,12 @@
 
     function closeShipCard() {
       selectedShip = null;
+      stage.classList.remove('is-tracking');
       SHIPS.forEach((s) => {
         if (s._el) s._el.classList.remove('is-selected');
       });
       if (shipCard) shipCard.classList.remove('is-open');
-      if (routeIndicator) routeIndicator.textContent = `${SHIPS.length} BUQUES EN TRÁNSITO`;
+      if (routeIndicator) routeIndicator.textContent = `${SHIPS.length} CONTENEDORES EN TRÁNSITO`;
     }
 
     if (shipCardClose) shipCardClose.addEventListener('click', closeShipCard);
@@ -469,7 +486,7 @@
     const w = stage.clientWidth || 460;
     const h = stage.clientHeight || 460;
 
-    // Inicialización WebGL (Three.js + textura satelital nocturna real NASA)
+    // Inicialización WebGL (Three.js + textura satelital nocturna real NASA + atmósfera cian)
     const world = new window.Globe(container)
       .width(w)
       .height(h)
@@ -477,8 +494,22 @@
       .globeImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg')
       .bumpImageUrl('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
       .showAtmosphere(true)
-      .atmosphereColor('#FF5000')
-      .atmosphereAltitude(0.22)
+      .atmosphereColor('#5CE1E6')
+      .atmosphereAltitude(0.24)
+
+      // Arcos radiales dorados desde Hub China
+      .arcsData(HUB_ARCS)
+      .arcStartLat((d) => d.startLat)
+      .arcStartLng((d) => d.startLng)
+      .arcEndLat((d) => d.endLat)
+      .arcEndLng((d) => d.endLng)
+      .arcColor(() => ['rgba(255, 248, 220, 0.95)', 'rgba(245, 193, 108, 0.36)'])
+      .arcAltitude((d) => d.alt)
+      .arcStroke(0.45)
+      .arcDashLength(0.58)
+      .arcDashGap(0.24)
+      .arcDashInitialGap((d) => d.delay)
+      .arcDashAnimateTime(reducedMotion ? 0 : 4200)
 
       // Carriles marítimos 3D animados
       .pathsData(PATHS_DATA)
@@ -497,7 +528,7 @@
       .pointsData(PORTS)
       .pointLat((d) => d.lat)
       .pointLng((d) => d.lng)
-      .pointColor((d) => (d.type === 'origin' ? '#FF5000' : '#34D399'))
+      .pointColor((d) => (d.type === 'origin' ? '#FFE08A' : '#5CE1E6'))
       .pointAltitude((d) => (d.type === 'origin' ? 0.08 : 0.055))
       .pointRadius((d) => (d.type === 'origin' ? 0.55 : 0.42))
 
@@ -508,14 +539,14 @@
       .ringAltitude(0.012)
       .ringColor((d) =>
         d.type === 'origin'
-          ? (t) => `rgba(255, 80, 0, ${(1 - t).toFixed(2)})`
-          : (t) => `rgba(52, 211, 153, ${(1 - t).toFixed(2)})`
+          ? (t) => `rgba(255, 214, 120, ${(1 - t).toFixed(2)})`
+          : (t) => `rgba(92, 225, 230, ${(1 - t).toFixed(2)})`
       )
       .ringMaxRadius((d) => d.ringMax)
       .ringPropagationSpeed(2.2)
       .ringRepeatPeriod(1500)
 
-      // Capa HTML 3D: Puertos + Buques Portacontenedores en vivo (con caché DOM para 0 parpadeo)
+      // Capa HTML 3D: Puertos + Contenedores en vivo (con caché DOM para 0 parpadeo)
       .htmlElementsData(ALL_HTML_MARKERS)
       .htmlLat((d) => d.lat)
       .htmlLng((d) => d.lng)
@@ -528,8 +559,8 @@
         const el = document.createElement('div');
         if (d.kind === 'ship') {
           el.className = 'globe-ship-marker';
-          el.title = `${d.name} · Clic para ver carga y próximo zarpe semanal`;
-          el.innerHTML = `${SHIP_SVG}<span>${d.id}</span>`;
+          el.title = `${d.name} · Clic para rastrear contenedor y próximo zarpe semanal`;
+          el.innerHTML = `${CONTAINER_SVG}<span>${d.id}</span>`;
           el.addEventListener('click', (evt) => {
             evt.stopPropagation();
             if (controls) controls.autoRotate = false;
@@ -550,6 +581,21 @@
         return el;
       });
 
+    // Ajustar luz direccional cálida hacia esquina superior derecha
+    try {
+      const scene = world.scene?.();
+      if (scene && Array.isArray(scene.children)) {
+        scene.children.forEach((child) => {
+          if (child && child.isDirectionalLight) {
+            child.position.set(180, 120, 140);
+            if (child.color && typeof child.color.setHex === 'function') {
+              child.color.setHex(0xffe6b3);
+            }
+          }
+        });
+      }
+    } catch (_) {}
+
     // Ajustar calidad WebGL para 60 FPS en móvil
     const renderer = world.renderer();
     if (renderer) {
@@ -567,15 +613,31 @@
       controls.autoRotateSpeed = 0.36;
     }
 
+    // Apartar suavemente el contenedor 3D al girar manualmente el globo
+    let dragReleaseTimer = null;
+    container.addEventListener('pointerdown', () => {
+      clearTimeout(dragReleaseTimer);
+      stage.classList.add('is-dragging');
+    });
+    const releaseGlobeDrag = () => {
+      if (!stage.classList.contains('is-dragging')) return;
+      clearTimeout(dragReleaseTimer);
+      dragReleaseTimer = setTimeout(() => {
+        stage.classList.remove('is-dragging');
+      }, 1600);
+    };
+    window.addEventListener('pointerup', releaseGlobeDrag);
+    window.addEventListener('pointercancel', releaseGlobeDrag);
+
     // Presets de cámara cinematográfica
     const VIEWS = {
       pacific: {
-        pov: { lat: 6, lng: -145, altitude: 2.15 },
-        label: '5 BUQUES EN TRÁNSITO · PACÍFICO',
+        pov: { lat: 18, lng: 132, altitude: 2.1 },
+        label: '5 CONTENEDORES EN TRÁNSITO · CHINA → LATAM',
       },
       china: {
-        pov: { lat: 24, lng: 116, altitude: 1.55 },
-        label: 'SALIDAS SEMANALES · NINGBO & GUANGZHOU',
+        pov: { lat: 24, lng: 116, altitude: 1.6 },
+        label: 'HUB CHINA · SALIDAS SEMANALES NINGBO & GUANGZHOU',
       },
       spain: {
         pov: { lat: 26, lng: 42, altitude: 2.05 },
@@ -583,7 +645,7 @@
       },
     };
 
-    // Vista inicial sobre el Pacífico mostrando China, buques en tránsito y Latinoamérica
+    // Vista inicial centrada en el Hub de China y corredores hacia América detrás del contenedor 3D
     world.pointOfView(VIEWS.pacific.pov, 0);
 
     // Botones HUD de enfoque rápido
@@ -611,7 +673,7 @@
       });
     });
 
-    // Botón "🚢 Rastrear Buque": recorre los 5 barcos semanales uno a uno volando hacia cada uno
+    // Botón "📦 Rastrear Contenedor": recorre los 5 contenedores semanales uno a uno
     let trackIndex = 0;
     const trackBtn = stage.querySelector('[data-track-ship]');
     if (trackBtn) {
@@ -856,7 +918,7 @@
               <div class="profit-callout">
                 <div class="profit-callout-top">
                   <span>TU MARGEN DE GANANCIA POR VENTA</span>
-                  <span class="profit-callout-badge mono">+${m.roiPercent}% ganancia</span>
+                  <span class="profit-callout-badge mono">+${m.profitPercent}% ganancia</span>
                 </div>
                 <div class="profit-callout-amount mono">${formatCOP(m.netMarginCop)}</div>
                 <div class="profit-callout-invite">

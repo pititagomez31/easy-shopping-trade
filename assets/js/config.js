@@ -147,11 +147,11 @@ window.EST_CONFIG = {
     },
     {
       code: 'SVC.03',
-      title: 'Desarrollo OEM / ODM y Marca Propia',
-      tag: 'Diferenciación B2B',
+      title: 'Productos con tu Marca o Sin Marca',
+      tag: 'Tu Marca o Sin Marca',
       description:
-        'Pasa de competir por precio a importar tu propia línea tecnológica desde 1688 y fábricas directas con logotipo, empaque personalizado y manuales en español.',
-      specs: ['Personalización de hardware y packaging', 'Negociación de MOQ reducidos', 'Protección de especificaciones'],
+        'Pasa de competir por precio a importar tu propia línea tecnológica desde 1688 y fábricas directas: puedes traer productos listos sin marca o personalizados con tu logotipo, empaque propio y manuales en español.',
+      specs: ['Productos listos sin marca o con tu logotipo y empaque', 'Negociación de cantidades mínimas reducidas', 'Protección de especificaciones'],
     },
     {
       code: 'SVC.04',
@@ -273,7 +273,7 @@ window.EST_CONFIG = {
       clientName: 'Carlos V. — Cali / Madrid',
       headline: 'De pedidos pequeños con Compra Fácil a cargas marítimas recurrentes',
       metric: '5 años importando',
-      quote: '“Pasamos de mover inventario de bazar a escalar líneas rentables con respaldo real en China.”',
+      quote: '“Pasamos de mover mercancía de remates a escalar líneas rentables con respaldo real en China.”',
       videoSrc: 'assets/media/testimonio-jugueteria.mp4',
     },
   ],

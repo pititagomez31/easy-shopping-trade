@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- CSS Neo-Industrial 1688 (Cero CDN · 60 FPS) -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261130">
 </head>
 <body>
 
@@ -106,23 +106,162 @@
           </div>
         </div>
 
-        <!-- Globo Terráqueo 3D WebGL (NASA Night Lights + Buques en Vivo estilo FlightRadar) -->
-        <div id="globe-stage" class="globe-stage" aria-label="Mapa 3D interactivo de buques portacontenedores y salidas semanales desde Ningbo y Guangzhou hacia Latinoamérica y España">
+        <!-- Globo Terráqueo 3D WebGL (Órbita Cian, Rayos Dorados Hub China & Contenedor 3D con Tracking) -->
+        <div id="globe-stage" class="globe-stage" aria-label="Mapa 3D interactivo estilo orbital con contenedores marítimos y rastreo en vivo desde China hacia Latinoamérica y España">
+          <div class="globe-starfield" aria-hidden="true"></div>
+          <div class="globe-sun-flare" aria-hidden="true"></div>
+
           <div class="globe-hud-top">
             <span class="hud-pill">NUESTRAS RUTAS · SALIDAS SEMANALES</span>
-            <span id="globe-route-indicator" class="mono">5 BUQUES EN TRÁNSITO</span>
+            <span id="globe-route-indicator" class="mono">5 CONTENEDORES EN TRÁNSITO</span>
           </div>
 
           <div id="globe-viz" class="globe-viz"></div>
 
-          <!-- Tarjeta interactiva tipo FlightRadar al hacer clic en un buque -->
-          <div id="ship-radar-card" class="ship-radar-card" role="region" aria-label="Detalle del buque consolidado">
+          <!-- Contenedor Marítimo 40ft 3D en primer plano (reemplaza al avión) -->
+          <div class="hero-container-flyby" aria-hidden="true">
+            <svg class="hero-container-svg" viewBox="0 0 560 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hc-trail" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFE5A3" stop-opacity="0"/>
+                  <stop offset="65%" stop-color="#FFE5A3" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#FFF7DC" stop-opacity="0.72"/>
+                </linearGradient>
+                <linearGradient id="hc-roof" x1="120" y1="44" x2="495" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C93E0B"/>
+                  <stop offset="48%" stop-color="#FF9B4A"/>
+                  <stop offset="100%" stop-color="#FFF3D1"/>
+                </linearGradient>
+                <linearGradient id="hc-side" x1="88" y1="74" x2="395" y2="198" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F05A1A"/>
+                  <stop offset="56%" stop-color="#BA3608"/>
+                  <stop offset="100%" stop-color="#5F1904"/>
+                </linearGradient>
+                <linearGradient id="hc-door" x1="392" y1="72" x2="508" y2="188" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6A2008"/>
+                  <stop offset="100%" stop-color="#2F0D04"/>
+                </linearGradient>
+                <linearGradient id="hc-steel" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#F8FAFC"/>
+                  <stop offset="50%" stop-color="#94A3B8"/>
+                  <stop offset="100%" stop-color="#E2E8F0"/>
+                </linearGradient>
+                <linearGradient id="hc-cyan-bounce" x1="90" y1="158" x2="390" y2="198" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5CE1E6" stop-opacity="0.55"/>
+                  <stop offset="70%" stop-color="#5CE1E6" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#5CE1E6" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="hc-shadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#020408" stop-opacity="0.62"/>
+                  <stop offset="100%" stop-color="#020408" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Estela orbital dorada detrás del contenedor -->
+              <g opacity="0.88">
+                <path d="M12 104L90 92" stroke="url(#hc-trail)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M2 126L88 113" stroke="url(#hc-trail)" stroke-width="1.1" stroke-linecap="round" opacity="0.72"/>
+                <path d="M24 148L89 138" stroke="url(#hc-trail)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+                <path d="M36 168L92 159" stroke="url(#hc-trail)" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+              </g>
+
+              <!-- Sombra atmosférica sutil debajo del contenedor -->
+              <ellipse cx="305" cy="206" rx="195" ry="20" transform="rotate(6.5 305 206)" fill="url(#hc-shadow)"/>
+
+              <!-- Techo corrugado superior iluminado por el sol dorado -->
+              <polygon points="90,82 222,42 504,76 390,118" fill="url(#hc-roof)" stroke="#FFF4D1" stroke-opacity="0.75" stroke-width="1"/>
+              <g stroke="#FFF8E1" stroke-opacity="0.34" stroke-width="2">
+                <line x1="118" y1="74" x2="246" y2="45"/>
+                <line x1="146" y1="78" x2="274" y2="49"/>
+                <line x1="174" y1="82" x2="302" y2="52"/>
+                <line x1="202" y1="86" x2="330" y2="56"/>
+                <line x1="230" y1="90" x2="358" y2="59"/>
+                <line x1="258" y1="94" x2="386" y2="63"/>
+                <line x1="286" y1="98" x2="414" y2="66"/>
+                <line x1="314" y1="102" x2="442" y2="70"/>
+                <line x1="342" y1="106" x2="470" y2="73"/>
+              </g>
+
+              <!-- Pared lateral principal corrugada en perspectiva 3D -->
+              <polygon points="90,82 390,118 390,206 90,162" fill="url(#hc-side)"/>
+
+              <!-- 14 costillas verticales de acero corrugado -->
+              <g>
+                <polygon points="108,85 116,86 116,165 108,164" fill="#3A0D02" fill-opacity="0.52"/>
+                <polygon points="116,86 121,87 121,166 116,165" fill="#FFA463" fill-opacity="0.34"/>
+                <polygon points="128,87 136,88 136,168 128,167" fill="#3A0D02" fill-opacity="0.5"/>
+                <polygon points="136,88 141,89 141,169 136,168" fill="#FFA463" fill-opacity="0.32"/>
+                <polygon points="148,90 156,91 156,171 148,170" fill="#3A0D02" fill-opacity="0.5"/>
+                <polygon points="156,91 161,91.5 161,172 156,171" fill="#FFA463" fill-opacity="0.32"/>
+                <polygon points="168,92 176,93 176,174 168,173" fill="#3A0D02" fill-opacity="0.48"/>
+                <polygon points="176,93 181,94 181,175 176,174" fill="#FFA463" fill-opacity="0.3"/>
+                <polygon points="188,94.5 196,95.5 196,177 188,176" fill="#3A0D02" fill-opacity="0.48"/>
+                <polygon points="196,95.5 201,96 201,178 196,177" fill="#FFA463" fill-opacity="0.3"/>
+                <polygon points="208,97 216,98 216,180 208,179" fill="#3A0D02" fill-opacity="0.46"/>
+                <polygon points="216,98 221,98.5 221,181 216,180" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="228,99.5 236,100.5 236,183 228,182" fill="#3A0D02" fill-opacity="0.46"/>
+                <polygon points="236,100.5 241,101 241,183.5 236,183" fill="#FFA463" fill-opacity="0.28"/>
+                <polygon points="248,102 256,103 256,186 248,184.5" fill="#3A0D02" fill-opacity="0.46"/>
+                <polygon points="256,103 261,103.5 261,186.5 256,186" fill="#FFA463" fill-opacity="0.26"/>
+                <polygon points="268,104 276,105 276,188.5 268,187.5" fill="#3A0D02" fill-opacity="0.45"/>
+                <polygon points="276,105 281,106 281,189.5 276,188.5" fill="#FFA463" fill-opacity="0.26"/>
+                <polygon points="288,106.5 296,107.5 296,191.5 288,190.5" fill="#3A0D02" fill-opacity="0.45"/>
+                <polygon points="296,107.5 301,108 301,192.5 296,191.5" fill="#FFA463" fill-opacity="0.24"/>
+                <polygon points="308,109 316,110 316,194.5 308,193.5" fill="#3A0D02" fill-opacity="0.44"/>
+                <polygon points="316,110 321,110.5 321,195 316,194.5" fill="#FFA463" fill-opacity="0.24"/>
+                <polygon points="328,111.5 336,112.5 336,197.5 328,196" fill="#3A0D02" fill-opacity="0.44"/>
+                <polygon points="336,112.5 341,113 341,198 336,197.5" fill="#FFA463" fill-opacity="0.22"/>
+                <polygon points="348,114 356,115 356,200.5 348,199" fill="#3A0D02" fill-opacity="0.44"/>
+                <polygon points="356,115 361,115.5 361,201 356,200.5" fill="#FFA463" fill-opacity="0.22"/>
+                <polygon points="368,116.5 376,117.5 376,203.5 368,202" fill="#3A0D02" fill-opacity="0.44"/>
+              </g>
+
+              <!-- Vigas estructurales superior e inferior + rebote cian de la atmósfera -->
+              <polygon points="90,82 390,118 390,124 90,88" fill="#FF9248" fill-opacity="0.72"/>
+              <polygon points="90,156 390,200 390,206 90,162" fill="#2A0902" fill-opacity="0.85"/>
+              <polygon points="90,159 390,203 390,206.5 90,162.5" fill="url(#hc-cyan-bounce)"/>
+
+              <!-- Puerta frontal derecha empotrada + 4 barras de cierre galvanizadas -->
+              <polygon points="390,118 504,76 504,162 390,206" fill="url(#hc-door)" stroke="#7C2D12" stroke-width="1"/>
+              <polygon points="397,121 497,84 497,156 397,196" fill="#3D1206" stroke="#1C0803" stroke-width="1"/>
+              <line x1="448" y1="102" x2="448" y2="176" stroke="#0F0503" stroke-width="2.2"/>
+              <!-- Barras metálicas verticales de cierre -->
+              <g>
+                <rect x="414" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
+                <rect x="431" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
+                <rect x="462" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
+                <rect x="479" y="114" width="3.5" height="72" transform="skewY(-20)" fill="url(#hc-steel)"/>
+              </g>
+
+              <!-- Esquineros metálicos ISO con ranuras twist-lock -->
+              <g fill="#E2E8F0" fill-opacity="0.9">
+                <polygon points="88,80 99,81 99,91 88,90"/>
+                <polygon points="88,153 99,155 99,164 88,162"/>
+                <polygon points="384,116 395,117 395,127 384,126"/>
+                <polygon points="384,196 395,197 395,207 384,206"/>
+                <polygon points="496,75 506,72 506,82 496,85"/>
+                <polygon points="496,154 506,150 506,162 496,166"/>
+              </g>
+
+              <!-- Rotulación corporativa lateral alineada a la perspectiva -->
+              <g transform="matrix(1 0.128 0 1 114 106)">
+                <rect x="0" y="0" width="23" height="23" rx="4.5" fill="#FFFFFF" fill-opacity="0.96"/>
+                <text x="11.5" y="16" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="11.5" fill="#D9420A">CF</text>
+                <text x="31" y="14.5" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="17" letter-spacing="0.8" fill="#FFFFFF">EASY SHOPPING</text>
+                <text x="31" y="29" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.6" letter-spacing="0.9" fill="#FFE6BA">1688 DIRECTO · CHINA → LATAM</text>
+                <text x="176" y="45" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="6.8" letter-spacing="0.7" fill="#CBD5E1">CFGU 408816-8  45G1</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Tarjeta interactiva tipo tracking en vivo al hacer clic en un contenedor -->
+          <div id="ship-radar-card" class="ship-radar-card" role="region" aria-label="Detalle del contenedor consolidado">
             <div class="ship-card-head">
               <div>
                 <span id="ship-card-code" class="chip chip-solid-1688 mono">CF-PAC-01</span>
                 <strong id="ship-card-name" class="ship-card-title">MV Ningbo Express</strong>
               </div>
-              <button type="button" id="ship-card-close" class="ship-card-close" aria-label="Cerrar ficha del buque">×</button>
+              <button type="button" id="ship-card-close" class="ship-card-close" aria-label="Cerrar ficha del contenedor">×</button>
             </div>
             <div id="ship-card-route" class="ship-card-route mono">Ningbo → Manzanillo / Buenaventura</div>
             <div class="ship-progress-wrap">
@@ -145,11 +284,11 @@
           </div>
 
           <div class="globe-hud-bottom">
-            <div class="globe-cam-bar" role="group" aria-label="Enfocar ruta marítima o buque">
+            <div class="globe-cam-bar" role="group" aria-label="Enfocar ruta marítima o contenedor">
               <button type="button" class="globe-cam-btn is-active" data-globe-view="pacific">Pacífico · LATAM</button>
-              <button type="button" class="globe-cam-btn" data-globe-view="china">Puertos China</button>
+              <button type="button" class="globe-cam-btn" data-globe-view="china">Hub China · Global</button>
               <button type="button" class="globe-cam-btn" data-globe-view="spain">Suez · España</button>
-              <button type="button" class="globe-cam-btn globe-ship-focus-btn" data-track-ship="CF-PAC-01">🚢 Rastrear Buque</button>
+              <button type="button" class="globe-cam-btn globe-ship-focus-btn" data-track-ship="CF-PAC-01">📦 Rastrear Contenedor</button>
             </div>
           </div>
         </div>
@@ -254,7 +393,7 @@
               <div class="seal-item">
                 <span class="mono" style="color:var(--accent-light);font-weight:700;font-size:0.74rem;">[01 // FÁBRICAS 1688]</span>
                 <h3 class="seal-title">Validación Real</h3>
-                <p class="seal-desc">Filtramos intermediarios y negociamos directo con fabricantes OEM/ODM en China.</p>
+                <p class="seal-desc">Filtramos intermediarios y negociamos directo con fábricas en China, con tu marca o sin marca.</p>
               </div>
               <div class="seal-item">
                 <span class="mono" style="color:var(--accent-light);font-weight:700;font-size:0.74rem;">[02 // CALIDAD QC]</span>
@@ -264,7 +403,7 @@
               <div class="seal-item">
                 <span class="mono" style="color:var(--accent-light);font-weight:700;font-size:0.74rem;">[03 // MARÍTIMO DDP]</span>
                 <h3 class="seal-title">Máximo Margen</h3>
-                <p class="seal-desc">Carga marítima consolidada puerta a puerta para multiplicar tu retorno sin sorpresas.</p>
+                <p class="seal-desc">Carga marítima consolidada puerta a puerta para multiplicar tus ganancias sin sorpresas.</p>
               </div>
             </div>
           </div>
@@ -471,7 +610,7 @@
             ¿No quieres competir? <span class="text-gradient-accent">Apuesta a la innovación.</span>
           </h2>
           <p class="section-subtitle">
-            <strong style="color:#fff;">Proveedores Verificados Gratis:</strong> deja de pelear por céntimos vendiendo lo mismo que todo el mundo. Aquí tendrás fábricas reales en China con sus <strong style="color:#fff;">videos de empresa</strong>, líneas de producción y productos innovadores para destacar con márgenes altos desde tu primera importación.
+            <strong style="color:#fff;">Proveedores Verificados Gratis:</strong> deja de pelear por centavos vendiendo lo mismo que todo el mundo. Aquí tendrás fábricas reales en China con sus <strong style="color:#fff;">videos de empresa</strong>, líneas de producción y productos innovadores para destacar con márgenes altos desde tu primera importación.
           </p>
         </div>
 
@@ -757,8 +896,8 @@
 
   <!-- Motor Globo Terráqueo 3D WebGL (Three.js / Globe.gl) + Scripts modulares -->
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.41.1/dist/globe.gl.min.js" defer></script>
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/products.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/config.js?v=20261130" defer></script>
+  <script src="assets/js/products.js?v=20261130" defer></script>
+  <script src="assets/js/app.js?v=20261130" defer></script>
 </body>
 </html>
