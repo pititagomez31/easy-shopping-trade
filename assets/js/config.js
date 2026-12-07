@@ -322,19 +322,20 @@ window.EST_CONFIG = {
     {
       id: 'sup-3',
       code: 'PROV-03',
-      city: 'Guangzhou / Ningbo',
-      sector: 'Hogar Inteligente & Movilidad',
-      name: 'Fábrica Verificada #03 — Equipamiento Novedoso de Alto Margen',
+      city: 'Yiwu, Zhejiang',
+      sector: 'Cuidado Personal & Estética',
+      name: 'Yiwu Kemei Appliances · KEMEI (科美)',
       summary:
-        'Proveedor auditado enfocado en soluciones prácticas e innovadoras de alta rotación para quienes buscan márgenes superiores sin guerra de precios.',
+        'Fábrica real verificada (21 años en 1688, planta de 7.400 m², n.º 1 en su categoría) especializada en cortapelos profesionales digitales y sin escobillas, afeitadoras, planchas, secadores y línea de estética para mascotas.',
       highlights: [
-        'Acceso abierto sin suscripción ni intermediarios',
-        'Verificación comercial y trazabilidad bancaria',
-        'Ideal para escalar cargas marítimas rentables',
+        '21 años en 1688 · 100% entrega puntual, 64% recompra y verificación SGS',
+        '557 productos (certificación CE y +60 patentes) exportados a +100 países',
+        'Pedido desde 5 piezas en destacados o línea personalizada con tu marca',
       ],
       videoSrc: 'assets/media/proveedor-3.mp4',
+      hasVideo: true,
       youtubeEmbedUrl: '',
-      supplierUrl: '',
+      supplierUrl: 'https://kmtxd.1688.com/',
     },
   ],
 };
