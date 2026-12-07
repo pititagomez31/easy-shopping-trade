@@ -1320,13 +1320,13 @@
         const mediaHtml = s.youtubeEmbedUrl
           ? `<iframe src="${s.youtubeEmbedUrl}" title="${s.name} — Video de empresa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
           : `
-            <video data-supplier-video="${s.id}" autoplay loop muted playsinline preload="metadata">
+            <span class="case-metric mono supplier-live-badge">ACCESO GRATIS · VERIFICADO</span>
+            <video data-supplier-video="${s.id}" autoplay loop muted playsinline preload="${s.hasVideo ? 'auto' : 'none'}">
               <source src="${s.videoSrc}" type="video/mp4">
             </video>
-            <div class="supplier-video-fallback" data-supplier-fallback="${s.id}">
-              <span class="case-metric mono">ACCESO GRATIS · VERIFICADO</span>
+            <div class="supplier-video-fallback" data-supplier-fallback="${s.id}" style="justify-content:flex-end;">
               <div>
-                <p class="supplier-fallback-status mono">VIDEO DE EMPRESA · PRÓXIMAMENTE</p>
+                <p class="supplier-fallback-status mono">${s.hasVideo ? 'VIDEO DE EMPRESA · CARGANDO...' : 'VIDEO DE EMPRESA · PRÓXIMAMENTE'}</p>
                 <p class="supplier-fallback-city">${s.city} · ${s.sector}</p>
               </div>
             </div>
@@ -1342,7 +1342,10 @@
           `;
 
         const actionHtml = s.supplierUrl
-          ? `<a href="${s.supplierUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">Ver proveedor directo en 1688 →</a>`
+          ? `
+            <a href="${s.supplierUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%;">Ver tienda directa en 1688 →</a>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-supplier-cta="${s.id}">Cotizar o inspeccionar esta fábrica →</button>
+          `
           : `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-supplier-cta="${s.id}">Solicitar catálogo gratis →</button>`;
 
         return `
@@ -1372,13 +1375,15 @@
     const videos = Array.from(grid.querySelectorAll('[data-supplier-video]'));
     videos.forEach((vid) => {
       const id = vid.getAttribute('data-supplier-video');
-      vid.addEventListener('loadeddata', () => {
+      const markReady = () => {
         vid.classList.add('is-ready');
         const fb = grid.querySelector(`[data-supplier-fallback="${id}"]`);
         if (fb) fb.style.background = 'linear-gradient(180deg, transparent 58%, rgba(7,8,10,0.88) 100%)';
         const btn = grid.querySelector(`[data-supplier-mute="${id}"]`);
         if (btn) btn.style.display = 'grid';
-      });
+      };
+      vid.addEventListener('loadeddata', markReady);
+      if (vid.readyState >= 2) markReady();
     });
 
     grid.querySelectorAll('[data-supplier-mute]').forEach((btn) => {
@@ -1414,7 +1419,9 @@
         const supplier = suppliers.find((item) => item.id === sid);
         if (!supplier) return;
         prefillB2BQuote(
-          `Hola, me interesa recibir gratis el catálogo y contacto directo del ${supplier.name} (${supplier.city} — ${supplier.sector}).`
+          `Hola, me interesa cotizar / inspeccionar con ustedes productos de ${supplier.name} (${supplier.city}${
+            supplier.supplierUrl ? ` · ${supplier.supplierUrl}` : ''
+          }).`
         );
       });
     });

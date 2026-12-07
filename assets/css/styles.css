@@ -2734,9 +2734,23 @@ textarea.input {
   line-height: 1.5;
 }
 
+.supplier-live-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(7, 8, 10, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .supplier-cta {
   margin-top: auto;
   padding-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 /* ==========================================================================
