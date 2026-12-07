@@ -304,19 +304,20 @@ window.EST_CONFIG = {
     {
       id: 'sup-2',
       code: 'PROV-02',
-      city: 'Dongguan, Guangdong',
-      sector: 'Audio, Iluminación & Diseño',
-      name: 'Fábrica Verificada #02 — Electrónica de Consumo Premium',
+      city: 'Zhongshan, Guangdong',
+      sector: 'Accesorios Móvil & Soportes MagSafe',
+      name: 'Zhongshan Feiyu Tech · YOUFO (幽浮)',
       summary:
-        'Planta certificada en Dongguan con control de calidad en línea de montaje y empaques listos para diferenciarte por diseño e innovación.',
+        'Fábrica real verificada (13 años en 1688, planta de 5.063 m²) especializada en soportes magnéticos MagSafe para carro, soportes plegables con patente de diseño, brazos para transmisiones en vivo y cargadores inalámbricos.',
       highlights: [
-        'Video real de planta y control de calidad incluido',
-        'Opciones de marca propia y empaque reforzado',
-        'Despacho consolidado hacia ruta marítima DDP',
+        '13 años en 1688 · 54% tasa de recompra y 96% entrega puntual',
+        'Verificación profunda SGS, 64 patentes/registros y 133 productos (15–99 CNY)',
+        'Pedido desde 1 pieza sin marca o personalización con tu marca propia',
       ],
       videoSrc: 'assets/media/proveedor-2.mp4',
+      hasVideo: true,
       youtubeEmbedUrl: '',
-      supplierUrl: '',
+      supplierUrl: 'https://iyoufo.1688.com/',
     },
     {
       id: 'sup-3',
