@@ -1,13 +1,12 @@
 /**
  * ============================================================================
- * EASY SHOPPING TRADE CO. (CF) — MOTOR INTERACTIVO 1688 NEO-INDUSTRIAL (60 FPS)
+ * COMPRA FÁCIL EN CHINA — MOTOR INTERACTIVO 1688 (60 FPS)
  * Incluye:
- *  - Globo Marítimo 3D Wireframe (China -> Latinoamérica & España) en Naranja 1688
+ *  - Globo Marítimo 3D (China -> Latinoamérica & España)
  *  - Botones Magnéticos (solo escritorio pointer:fine)
- *  - Ganancias Reales 1688 con fotos reales, enlaces 1688/ML y márgenes bloqueados
- *  - Calculadora 1688 Multi-Moneda en Tiempo Real (COP, MXN, CLP, PEN, ARS, USD, EUR)
- *    con Ruta Marítima DDP (tarifa interna oculta convertida a la moneda elegida)
- *  - Widget de Avatar Conversacional en Vivo (listo para HeyGen / WebRTC)
+ *  - Análisis de margen en 1688 ABIERTOS (sin registro ni modal)
+ *  - Calculadora 1688 Multi-Moneda (LATAM + España tarifa por confirmar)
+ *  - Linda Wang, asistente virtual
  * ============================================================================
  */
 
@@ -16,14 +15,13 @@
 
   const CONFIG = window.EST_CONFIG;
   const PRODUCTS = window.EST_PRODUCTS || [];
-  const STORAGE_KEY = 'est_cf_margins_unlocked_v3';
 
   const state = {
-    unlocked: localStorage.getItem(STORAGE_KEY) === 'true',
+    unlocked: true,
     activeHybridTab: 'radar',
     activeCurrency: 'COP',
     activeModuleId: CONFIG.academyModules[0]?.id || null,
-    selectedProductForLead: 'Ganancias Reales 1688',
+    selectedProductForLead: 'Compra Fácil en China',
     b2bMode: 'validacion',
   };
 
@@ -58,14 +56,14 @@
   }
 
   function calculateProductMetrics(product) {
-    const { ddpRatePerCbmCop, mlCommissionRate, cnyToCop, usdToCop } = CONFIG.pricing;
+    const { ddpRatePerCbmCop, mlCommissionRate, cnyToCop, usdToCop, commissionLowRate = 0.07 } = CONFIG.pricing;
 
     const cbm =
       product.cbmOverride !== null && product.cbmOverride !== undefined
         ? product.cbmOverride
         : (product.dimensionsCm.l * product.dimensionsCm.w * product.dimensionsCm.h) / 1_000_000;
 
-    // Usa el DDP exacto del CSV si está definido; si no, calcula por detrás sobre la tarifa marítima
+    // Usa el DDP exacto si está definido; si no, estima sobre la tarifa marítima LATAM
     const ddpCostCop =
       product.ddpCopOverride !== null && product.ddpCopOverride !== undefined
         ? product.ddpCopOverride
@@ -73,7 +71,8 @@
 
     const rate = product.currency === 'USD' ? usdToCop : cnyToCop;
     const productCostCop = product.cost1688 * rate;
-    const landedCostCop = productCostCop + ddpCostCop;
+    const agentCommissionCop = productCostCop * commissionLowRate;
+    const landedCostCop = productCostCop + agentCommissionCop + ddpCostCop;
 
     let mlCommissionCop = 0;
     let netMarginCop = null;
@@ -89,6 +88,7 @@
       cbm,
       ddpCostCop,
       productCostCop,
+      agentCommissionCop,
       landedCostCop,
       mlCommissionCop,
       netMarginCop,
@@ -784,7 +784,12 @@
     });
     document.querySelectorAll('[data-link="whatsapp-general"]').forEach((el) => {
       el.href = buildWhatsAppLink(
-        'Hola equipo de Easy Shopping Trade Co., quiero cotizar una importación desde 1688 por ruta marítima DDP hacia Latinoamérica / España.'
+        'Hola, quiero cotizar mi primera importación desde 1688. País: ___. Presupuesto aproximado: ___ USD. Producto: ___'
+      );
+    });
+    document.querySelectorAll('[data-link="whatsapp-pricing"]').forEach((el) => {
+      el.href = buildWhatsAppLink(
+        'Hola, vi sus tarifas (comisión 7% / 6% y pedido mínimo de 1.000 USD consolidado). Quiero cotizar mi pedido desde 1688. País: ___. Producto: ___'
       );
     });
   }
@@ -910,67 +915,52 @@
                 <strong class="mono">${formatCOP(m.productCostCop)}</strong>
               </div>
               <div class="margin-row">
-                <span>Envío Marítimo DDP</span>
+                <span>Comisión agente (7%)</span>
+                <strong class="mono">${formatCOP(m.agentCommissionCop)}</strong>
+              </div>
+              <div class="margin-row">
+                <span>Flete marítimo DDP (estimado CO)</span>
                 <strong class="mono">${formatCOP(m.ddpCostCop)}</strong>
               </div>
               <div class="margin-row">
-                <span>Comisión ML (20%)</span>
+                <span>Comisión ML (20% aprox.)</span>
                 <strong class="mono">-${formatCOP(m.mlCommissionCop)}</strong>
               </div>
               <div class="profit-callout">
                 <div class="profit-callout-top">
-                  <span>TU MARGEN DE GANANCIA POR VENTA</span>
-                  <span class="profit-callout-badge mono">+${m.profitPercent}% ganancia</span>
+                  <span>GANANCIA ESTIMADA POR UNIDAD</span>
+                  <span class="profit-callout-badge mono">+${m.profitPercent}% estimado</span>
                 </div>
                 <div class="profit-callout-amount mono">${formatCOP(m.netMarginCop)}</div>
                 <div class="profit-callout-invite">
-                  <strong>Este puedes ser tú</strong> · En 100 ventas: <span class="mono">${formatCOP(m.netMarginCop * 100)}</span>
+                  Referencia estimada · En 100 ventas: <span class="mono">${formatCOP(m.netMarginCop * 100)}</span>
                 </div>
               </div>
             `
-            : `
-              <div class="margin-row">
-                <span>Costo Fábrica China</span>
-                <strong class="mono">~${p.cost1688} ${p.currency} (${formatCOP(m.productCostCop)})</strong>
-              </div>
-              <div class="margin-row">
-                <span>Flete Marítimo DDP</span>
-                <strong class="mono">${formatCOP(m.ddpCostCop)}</strong>
-              </div>
-              <div class="margin-row highlight">
-                <span>Puesto en Colombia DDP</span>
-                <strong class="mono">${formatCOP(m.landedCostCop)}</strong>
-              </div>
-              <div class="margin-row">
-                <span>Canal recomendado</span>
-                <strong>Venta B2B Directa</strong>
-              </div>
-            `;
+            : '';
 
-        const footerHtml = isUnlocked
-          ? `
-            <div class="unlocked-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-load-calc="${p.id}">
-                Calcular lote
-              </button>
-              <button type="button" class="btn btn-primary btn-sm" data-quote-product="${p.id}">
-                Importar →
-              </button>
-            </div>
-            ${
-              p.url1688
-                ? `<div class="source-link-bar">
-                     <a href="${p.url1688}" target="_blank" rel="noopener">Abrir fábrica en 1688.com ↗</a>
-                     ${p.urlMl ? `<a href="${p.urlMl}" target="_blank" rel="noopener" style="color:var(--text-secondary);">Ver en ML ↗</a>` : ''}
-                   </div>`
-                : ''
-            }
-          `
-          : `
-            <button type="button" class="btn btn-primary btn-sm" data-unlock-product="${p.name}">
-              ${ICONS.lock} Ver Margen de Ganancia + Link 1688
+        const waProductHref = buildWhatsAppLink(
+          `Hola, quiero cotizar mi primera importación desde 1688. Producto: ${p.name}${p.url1688 ? ` (${p.url1688})` : ''}. País: ___. Presupuesto aproximado: ___ USD.`
+        );
+
+        const footerHtml = `
+          <div class="unlocked-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-load-calc="${p.id}">
+              Calcular lote
             </button>
-          `;
+            <a href="${waProductHref}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Cotizar por WhatsApp →
+            </a>
+          </div>
+          ${
+            p.url1688
+              ? `<div class="source-link-bar">
+                   <a href="${p.url1688}" target="_blank" rel="noopener">Abrir proveedor en 1688.com ↗</a>
+                   ${p.urlMl ? `<a href="${p.urlMl}" target="_blank" rel="noopener" style="color:var(--text-secondary);">Ver en ML ↗</a>` : ''}
+                 </div>`
+              : ''
+          }
+        `;
 
         return `
           <article class="glass-card product-card">
@@ -993,12 +983,8 @@
               <span class="market-value mono">${marketDisplay}</span>
             </div>
 
-            <div class="margin-panel ${isUnlocked ? 'is-unlocked' : 'is-locked'}">
+            <div class="margin-panel is-unlocked">
               <div class="margin-rows">${marginHtml}</div>
-              <div class="lock-overlay">
-                <span class="lock-pill">${ICONS.lock} ¿Cuánto ganan en esta venta?</span>
-                <span class="lock-hint">Este puedes ser tú · Desbloquea el margen de ganancia y el link de 1688</span>
-              </div>
             </div>
 
             <div class="product-footer">${footerHtml}</div>
@@ -1007,12 +993,6 @@
       })
       .join('');
 
-    grid.querySelectorAll('[data-unlock-product]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        openLeadModal(btn.getAttribute('data-unlock-product'));
-      });
-    });
-
     grid.querySelectorAll('[data-load-calc]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prod = PRODUCTS.find((item) => String(item.id) === btn.getAttribute('data-load-calc'));
@@ -1020,29 +1000,10 @@
       });
     });
 
-    grid.querySelectorAll('[data-quote-product]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const prod = PRODUCTS.find((item) => String(item.id) === btn.getAttribute('data-quote-product'));
-        if (prod) {
-          prefillB2BQuote(`${prod.name}${prod.url1688 ? ` (${prod.url1688})` : ''}`);
-        }
-      });
-    });
-
     const statusBadge = document.getElementById('wall-unlock-status');
     if (statusBadge) {
-      statusBadge.innerHTML = state.unlocked
-        ? '<span style="color:var(--emerald-400);font-weight:700;">✓ Margen de ganancia y enlaces 1688 desbloqueados</span> · <button type="button" id="relock-demo-btn" style="background:none;border:0;color:var(--text-muted);text-decoration:underline;cursor:pointer;font-size:0.78rem;">Bloquear vista</button>'
-        : '<span style="color:var(--accent-light);font-weight:700;">🔒 Margen de ganancia bloqueado</span> · Desbloquéalo gratis';
-
-      const relockBtn = document.getElementById('relock-demo-btn');
-      if (relockBtn) {
-        relockBtn.addEventListener('click', () => {
-          state.unlocked = false;
-          localStorage.removeItem(STORAGE_KEY);
-          renderProducts();
-        });
-      }
+      statusBadge.innerHTML =
+        '<span style="color:var(--emerald-400);font-weight:700;">✓ Análisis abiertos sin registro</span> · Estimaciones con comisión 7% y flete DDP CO';
     }
   }
 
@@ -1094,12 +1055,15 @@
 
     const cnyPreviewEl = document.getElementById('calc-cny-preview');
     const prodCostOut = document.getElementById('calc-prod-out');
+    const commLabelOut = document.getElementById('calc-comm-label');
+    const commOut = document.getElementById('calc-comm-out');
     const maritimeOut = document.getElementById('calc-maritime-out');
     const volOut = document.getElementById('calc-vol-out');
     const totalOut = document.getElementById('calc-total-out');
     const unitOut = document.getElementById('calc-unit-out');
     const curLabelOut = document.getElementById('calc-currency-badge');
     const quoteBtn = document.getElementById('calc-quote-btn');
+    const calcWaBtn = document.getElementById('calc-wa-btn');
 
     if (!cnyInput || !qtyInput || !lInput || !wInput || !hInput) return;
 
@@ -1109,7 +1073,7 @@
       pillsWrap.innerHTML = currencyList
         .map(
           (c) =>
-            `<button type="button" class="currency-pill ${c.code === state.activeCurrency ? 'is-active' : ''}" data-cur-code="${c.code}">${c.code}</button>`
+            `<button type="button" class="currency-pill ${c.code === state.activeCurrency ? 'is-active' : ''}" data-cur-code="${c.code}">${c.code === 'EUR' ? 'ESPAÑA · EUR' : c.code}</button>`
         )
         .join('');
 
@@ -1145,6 +1109,10 @@
 
     function update() {
       const curCode = state.activeCurrency;
+      const curCfg = CONFIG.currencies[curCode] || CONFIG.currencies.COP;
+      const countryName = curCfg.country || curCode;
+      const isPendingDdp = Boolean(curCfg.ddpPending);
+
       const cnyPrice = Math.max(0, parseFloat(cnyInput.value) || 0);
       const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
       const l = Math.max(0, parseFloat(lInput.value) || 0);
@@ -1154,17 +1122,28 @@
       // 1. Conversión de precio unitario CNY -> COP -> Moneda elegida
       const unitProductCop = cnyPrice * CONFIG.pricing.cnyToCop;
       const totalProductCop = unitProductCop * qty;
+      const totalProductUsd = totalProductCop / CONFIG.pricing.usdToCop;
       const unitProductLocal = convertCopTo(unitProductCop, curCode);
       const totalProductLocal = convertCopTo(totalProductCop, curCode);
 
-      // 2. Volumen total y Flete Marítimo DDP (base interna 4.000.000 COP/CBM convertida a la moneda elegida)
+      // 2. Comisión transparente (7% hasta 10.000 USD; 6% superior a 10.000 USD)
+      const commRate =
+        totalProductUsd > CONFIG.pricing.commissionThresholdUsd
+          ? CONFIG.pricing.commissionHighRate
+          : CONFIG.pricing.commissionLowRate;
+      const commPctLabel = Math.round(commRate * 100);
+      const commCop = totalProductCop * commRate;
+      const commLocal = convertCopTo(commCop, curCode);
+
+      // 3. Volumen total y Flete Marítimo DDP (España queda marcado como tarifa por confirmar)
       const unitCbm = (l * w * h) / 1_000_000;
       const totalCbm = unitCbm * qty;
       const maritimeDdpCop = totalCbm * CONFIG.pricing.ddpRatePerCbmCop;
       const maritimeDdpLocal = convertCopTo(maritimeDdpCop, curCode);
 
-      // 3. Costo total y unitario puesto en destino
-      const grandTotalLocal = totalProductLocal + maritimeDdpLocal;
+      // 4. Costo total y unitario estimado
+      const subtotalWithCommLocal = totalProductLocal + commLocal;
+      const grandTotalLocal = isPendingDdp ? subtotalWithCommLocal : subtotalWithCommLocal + maritimeDdpLocal;
       const unitLandedLocal = grandTotalLocal / qty;
 
       if (cnyPreviewEl) {
@@ -1173,25 +1152,49 @@
       if (prodCostOut) {
         prodCostOut.textContent = formatCurrency(totalProductLocal, curCode);
       }
+      if (commLabelOut) {
+        commLabelOut.textContent = `Comisión (${commPctLabel}%)`;
+      }
+      if (commOut) {
+        commOut.textContent = formatCurrency(commLocal, curCode);
+      }
       if (maritimeOut) {
-        maritimeOut.textContent = formatCurrency(maritimeDdpLocal, curCode);
+        maritimeOut.textContent = isPendingDdp
+          ? 'Tarifa por confirmar'
+          : formatCurrency(maritimeDdpLocal, curCode);
       }
       if (volOut) {
         volOut.textContent = `${totalCbm.toFixed(4)} m³ (${qty} unds)`;
       }
       if (totalOut) {
-        totalOut.textContent = formatCurrency(grandTotalLocal, curCode);
+        totalOut.textContent = isPendingDdp
+          ? `${formatCurrency(subtotalWithCommLocal, curCode)} + flete`
+          : formatCurrency(grandTotalLocal, curCode);
       }
       if (unitOut) {
-        unitOut.textContent = formatCurrency(unitLandedLocal, curCode);
+        unitOut.textContent = isPendingDdp
+          ? `${formatCurrency(unitLandedLocal, curCode)} + flete/und`
+          : formatCurrency(unitLandedLocal, curCode);
       }
       if (curLabelOut) {
-        curLabelOut.textContent = `RUTA MARÍTIMA DDP · ${curCode}`;
+        curLabelOut.textContent = isPendingDdp
+          ? `ESPAÑA (${curCode}) · FLETE DDP POR CONFIRMAR`
+          : `ESTIMACIÓN DDP · ${countryName.toUpperCase()} (${curCode})`;
       }
 
-      const prodUrl = urlInput?.value.trim() || 'Enlace 1688 por confirmar';
+      const prodUrl = urlInput?.value.trim() || 'Por definir';
       const prodVar = varInput?.value.trim() || 'Estándar';
-      lastQuoteText = `Cotización Ruta Marítima DDP (${curCode}) | URL 1688: ${prodUrl} | Variable: ${prodVar} | Precio: ¥${cnyPrice} CNY × ${qty} unds | Medidas: ${l}×${w}×${h} cm (${totalCbm.toFixed(4)} m³) | Total puesto estimado: ${formatCurrency(grandTotalLocal, curCode)} (${formatCurrency(unitLandedLocal, curCode)}/und).`;
+      const ddpSummary = isPendingDdp
+        ? 'Flete DDP España: tarifa por confirmar'
+        : `Total estimado puesto: ${formatCurrency(grandTotalLocal, curCode)} (${formatCurrency(unitLandedLocal, curCode)}/und)`;
+
+      lastQuoteText = `Cotización 1688 (${countryName} · ${curCode}) | Producto: ${prodVar} | URL: ${prodUrl} | Cantidad: ${qty} unds | Volumen: ${totalCbm.toFixed(4)} m³ (${l}×${w}×${h} cm) | Comisión ${commPctLabel}% | ${ddpSummary}`;
+
+      if (calcWaBtn) {
+        calcWaBtn.href = buildWhatsAppLink(
+          `Hola, quiero cotizar desde la calculadora de 1688. País: ${countryName} (${curCode}). Volumen estimado: ${totalCbm.toFixed(4)} m³ (${qty} unds, ${l}×${w}×${h} cm). Producto: ${prodVar}. Enlace: ${prodUrl}.`
+        );
+      }
     }
 
     updateCalculatorFn = update;
@@ -1306,7 +1309,7 @@
   // ==========================================================================
 
   // ==========================================================================
-  // 7B. PROVEEDORES VERIFICADOS GRATIS (VIDEOS DE EMPRESA)
+  // 7B. FÁBRICAS EN 1688 (VIDEOS DE EMPRESA)
   // ==========================================================================
 
   function renderVerifiedSuppliers() {
@@ -1320,7 +1323,7 @@
         const mediaHtml = s.youtubeEmbedUrl
           ? `<iframe src="${s.youtubeEmbedUrl}" title="${s.name} — Video de empresa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
           : `
-            <span class="case-metric mono supplier-live-badge">ACCESO GRATIS · VERIFICADO</span>
+            <span class="case-metric mono supplier-live-badge">FÁBRICA EN 1688</span>
             <video data-supplier-video="${s.id}" autoplay loop muted playsinline preload="${s.hasVideo ? 'auto' : 'none'}">
               <source src="${s.videoSrc}" type="video/mp4">
             </video>
@@ -1548,7 +1551,7 @@
 
   async function postWebhook(url, payload) {
     if (!url || !url.trim()) {
-      console.info('[Easy Shopping Trade · Modo Demo Webhook]', payload);
+      console.info('[Compra Fácil en China · Modo Demo Webhook]', payload);
       await new Promise((r) => setTimeout(r, 420));
       return { ok: true, demo: true };
     }
@@ -1620,11 +1623,9 @@
           renderProducts();
 
           feedback.className = 'form-feedback is-success';
-          feedback.innerHTML = result.demo
-            ? `✓ ¡Márgenes y enlaces 1688 desbloqueados! <br><a href="${buildWhatsAppLink(
-                `Hola equipo de Easy Shopping Trade Co., acabo de desbloquear las ganancias reales de 1688 para ${state.selectedProductForLead}. Mi correo es ${email}.`
-              )}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Recibir PDF por WhatsApp →</a>`
-            : '✓ ¡Datos registrados! Hemos enviado tu PDF técnico y desbloqueamos todos los enlaces de 1688.';
+          feedback.innerHTML = `<a href="${buildWhatsAppLink(
+                `Hola, quiero cotizar mi primera importación desde 1688. Producto: ${state.selectedProductForLead}. País: ___. Presupuesto aproximado: ___ USD.`
+              )}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Continuar por WhatsApp →</a>`;
 
           form.reset();
           setTimeout(() => {
@@ -1651,30 +1652,12 @@
     if (detailsField) {
       detailsField.value = text;
     }
-    document.getElementById('embudo-b2b')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => detailsField?.focus(), 550);
   }
 
   function initB2BForm() {
-    const tabs = document.querySelectorAll('[data-b2b-mode]');
-    const modeTitle = document.getElementById('b2b-mode-hint');
     const form = document.getElementById('b2b-quote-form');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        state.b2bMode = tab.getAttribute('data-b2b-mode');
-        tabs.forEach((t) => t.classList.remove('is-active'));
-        tab.classList.add('is-active');
-
-        if (modeTitle) {
-          modeTitle.textContent =
-            state.b2bMode === 'validacion'
-              ? 'Verificamos la fábrica real en 1688 / China, revisamos calidad con foto y video antes de embarcar y evitamos revendedores.'
-              : 'Recibe cotización cerrada de Ruta Marítima Consolidada DDP hasta Latinoamérica o España sin sorpresas aduaneras.';
-        }
-      });
-    });
-
     if (!form) return;
 
     form.addEventListener('submit', async (e) => {
@@ -1684,20 +1667,20 @@
 
       const name = form.querySelector('#b2b-name').value.trim();
       const whatsapp = form.querySelector('#b2b-whatsapp').value.trim();
-      const email = form.querySelector('#b2b-email').value.trim();
-      const budget = form.querySelector('#b2b-budget').value;
+      const emailEl = form.querySelector('#b2b-email');
+      const email = emailEl ? emailEl.value.trim() : '';
       const details = form.querySelector('#b2b-details').value.trim();
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando tu solicitud...';
+      submitBtn.textContent = 'Enviando solicitud...';
 
       const payload = {
-        tipo_formulario: state.b2bMode === 'validacion' ? 'b2b_validacion_proveedor' : 'b2b_cotizacion_maritima_ddp',
+        tipo_formulario: 'cotizacion_1688_primera_importacion',
         nombre: name,
-        email,
+        email: email || 'No proporcionado',
         whatsapp,
-        producto_o_servicio: state.b2bMode === 'validacion' ? 'Validación de Proveedor 1688' : 'Cotización Ruta Marítima DDP',
-        presupuesto: budget,
+        producto_o_servicio: details,
+        presupuesto: 'Desde 1.000 USD consolidado',
         detalle: details,
         fecha: new Date().toISOString(),
         pagina: window.location.href,
@@ -1706,20 +1689,18 @@
       try {
         await postWebhook(CONFIG.webhooks.b2bQuoteUrl || CONFIG.webhooks.leadUnlockUrl, payload);
         const waUrl = buildWhatsAppLink(
-          `Hola Easy Shopping Trade Co., soy ${name}. Solicito ${
-            state.b2bMode === 'validacion' ? 'Validación de Proveedor 1688 en China' : 'Cotización Ruta Marítima DDP'
-          }. Presupuesto: ${budget}. Detalle: ${details}`
+          `Hola, quiero cotizar mi primera importación desde 1688. Nombre: ${name}. País: ___. Presupuesto aproximado: ___ USD. Producto: ${details}`
         );
 
         feedback.className = 'form-feedback is-success';
-        feedback.innerHTML = `✓ Solicitud recibida. Revisaremos tu caso en menos de 24 horas hábiles. <br><a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Acelerar atención ahora por WhatsApp →</a>`;
+        feedback.innerHTML = `✓ Solicitud recibida. Recibirás tu cotización por escrito con el total puesto en tu ciudad. <br><a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Continuar por WhatsApp →</a>`;
         form.reset();
       } catch (err) {
         feedback.className = 'form-feedback is-error';
-        feedback.textContent = 'No pudimos conectar con el servidor. Escríbenos directo por WhatsApp.';
+        feedback.textContent = 'No pudimos enviar el formulario. Escríbenos directo por WhatsApp.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Solicitar Análisis Gratis Ahora';
+        submitBtn.textContent = 'Quiero mi cotización';
       }
     });
   }
@@ -1788,17 +1769,17 @@
 
       const reply =
         presetReply ||
-        'Excelente. Puedes pegar tu enlace de 1688 en la Calculadora Marítima arriba para ver el costo puesto en tu moneda local, enviarnos el detalle en el formulario de cotización o hablar directo con nuestro equipo en China.';
+        'Soy Linda Wang, tu asistente virtual. Para darte un cálculo exacto de tu pedido, usa la Calculadora 1688 arriba o envíanos tu producto en el formulario de cotización y por WhatsApp.';
 
       setTimeout(() => {
-        setMode('speaking', 'EQUIPO EN LÍNEA');
+        setMode('speaking', 'LINDA WANG · ASISTENTE VIRTUAL');
         appendMessage(
           'ai',
           reply,
-          presetReply ? '' : `Hola Easy Shopping, tengo esta consulta desde la web: ${userText}`
+          presetReply ? '' : `Hola, quiero cotizar mi primera importación desde 1688. Consulta: ${userText}. País: ___. Presupuesto aproximado: ___ USD.`
         );
         setTimeout(() => {
-          if (avatarState.mode === 'speaking') setMode('idle', 'ASESORÍA 1688 · EN LÍNEA');
+          if (avatarState.mode === 'speaking') setMode('idle', 'ASISTENTE VIRTUAL · 1688');
         }, 3200);
       }, 550);
     }
@@ -1884,7 +1865,7 @@
       avatarState.isOpen = false;
       drawer.classList.remove('is-open');
       pill.style.display = 'inline-flex';
-      setMode('idle', 'ASESORÍA 1688 · EN LÍNEA');
+      setMode('idle', 'ASISTENTE VIRTUAL · 1688');
     }
 
     pill.addEventListener('click', openDrawer);
@@ -1894,7 +1875,7 @@
       micBtn.innerHTML = ICONS.mic;
       micBtn.addEventListener('click', () => {
         if (avatarState.mode === 'listening') {
-          setMode('idle', 'ASESORÍA 1688 · EN LÍNEA');
+          setMode('idle', 'ASISTENTE VIRTUAL · 1688');
           return;
         }
         setMode('listening', 'ESCUCHANDO TU VOZ...');
@@ -1911,7 +1892,7 @@
             };
             rec.onerror = () => setMode('idle', 'USA EL TEXTO O PREGUNTAS RÁPIDAS');
             rec.onend = () => {
-              if (avatarState.mode === 'listening') setMode('idle', 'ASESORÍA 1688 · EN LÍNEA');
+              if (avatarState.mode === 'listening') setMode('idle', 'ASISTENTE VIRTUAL · 1688');
             };
             rec.start();
           } catch {
@@ -1955,12 +1936,12 @@
         title: 'Política de Privacidad',
         html: `
           <p style="margin:0 0 0.75rem;">
-            En <strong style="color:#fff;">Easy Shopping Trade Co. (CF)</strong> protegemos tu información personal. Los datos que envías en los formularios (nombre, WhatsApp, correo electrónico y enlaces o detalles de compra) se utilizan exclusivamente para:
+            En <strong style="color:#fff;">Compra Fácil en China</strong> protegemos tu información personal. Los datos que envías en el formulario (nombre, WhatsApp, correo electrónico opcional y producto de interés) se utilizan exclusivamente para:
           </p>
           <ul class="takeaways-list" style="margin:0 0 0.9rem;">
-            <li>Enviarte los desgloses en PDF y enlaces directos solicitados de 1688.com.</li>
-            <li>Verificar fábricas en China, elaborar cotizaciones marítimas puerta a puerta y coordinar asesoría directa.</li>
-            <li>Compartir actualizaciones de salidas semanales y avisos de tu consulta por WhatsApp o correo electrónico.</li>
+            <li>Elaborar tu cotización por escrito con el total puesto en tu ciudad.</li>
+            <li>Buscar y verificar proveedores en 1688.com y coordinar tu envío marítimo DDP.</li>
+            <li>Darte seguimiento sobre tu solicitud por WhatsApp o correo electrónico.</li>
           </ul>
           <p style="margin:0;">
             No vendemos ni compartimos tu base de datos con terceros comerciales. Puedes solicitar la actualización o eliminación de tus datos en cualquier momento escribiendo a <a href="mailto:info@comprafacilenchina.com" style="color:var(--accent-light);text-decoration:underline;">info@comprafacilenchina.com</a>.
@@ -1971,15 +1952,16 @@
         title: 'Términos de Uso',
         html: `
           <p style="margin:0 0 0.75rem;">
-            Easy Shopping Trade Co. (Compra Fácil en China / CF) brinda información referencial sobre precios de fabricantes en 1688.com, cálculo estimado de flete marítimo consolidado DDP y acompañamiento en China para personas naturales y comercios en Latinoamérica y España.
+            Compra Fácil en China actúa como agente de compras en China especializado en 1688.com para emprendedores de Latinoamérica y España.
           </p>
           <ul class="takeaways-list" style="margin:0 0 0.9rem;">
-            <li>Cada operación confirmada incluye verificación de fábrica en China e inspección con foto y video en nuestra bodega para tu aceptación previa antes de embarcar.</li>
-            <li>Si se detectan fallas antes del zarpe, gestionamos la devolución directa al proveedor o fabricante en China.</li>
-            <li>Los márgenes estimados dependen del valor vigente del producto, tasa cambiaria del día y precio local de venta seleccionado por el importador.</li>
+            <li>Pedido mínimo consolidado: 1.000 USD en total, sin cantidad mínima por producto.</li>
+            <li>Comisión: 7% del valor de la mercancía en pedidos hasta 10.000 USD; 6% en pedidos superiores a 10.000 USD. El flete marítimo DDP se cotiza aparte por escrito antes de pagar.</li>
+            <li>Enviamos fotos y vídeo de inspección antes de embarcar. Los tiempos típicos de envío marítimo DDP son de 45 a 60 días.</li>
+            <li>Los cálculos de la web son estimaciones referenciales sujetas a cotización escrita final (en España, la tarifa DDP se confirma según peso y volumen).</li>
           </ul>
           <p style="margin:0;">
-            Para consultas operativas escríbenos a <a href="mailto:info@comprafacilenchina.com" style="color:var(--accent-light);text-decoration:underline;">info@comprafacilenchina.com</a> o vía WhatsApp oficial <strong style="color:#fff;">+86 153 0928 4441</strong>.
+            Para consultas escríbenos a <a href="mailto:info@comprafacilenchina.com" style="color:var(--accent-light);text-decoration:underline;">info@comprafacilenchina.com</a> o vía WhatsApp <strong style="color:#fff;">+86 153 0928 4441</strong>.
           </p>
         `,
       },
@@ -2023,8 +2005,6 @@
     initRealtime1688Calculator();
     renderAcademy();
     renderVerifiedSuppliers();
-    renderTestimonials();
-    initLeadModal();
     initB2BForm();
     initLiveAvatarWidget();
     initLegalModal();

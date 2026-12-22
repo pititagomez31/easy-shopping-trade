@@ -1,18 +1,17 @@
 /**
  * ============================================================================
- * EASY SHOPPING TRADE CO. (CF) — CONFIGURACIÓN CENTRAL
+ * COMPRA FÁCIL EN CHINA — CONFIGURACIÓN CENTRAL
  * ============================================================================
  * Edita únicamente este archivo para conectar Webhooks, WhatsApp, tasas de
- * cambio multi-moneda, parámetros internos DDP marítimo y videos.
+ * cambio multi-moneda, parámetros de comisión/DDP marítimo y videos.
  */
 
 window.EST_CONFIG = {
   brand: {
-    name: 'Easy Shopping Trade Co.',
+    name: 'Compra Fácil en China',
     shortName: 'CF',
-    legacyName: 'Compra Fácil en China',
     communitySize: '+5.000',
-    yearsActive: '5+',
+    yearsActive: '8+',
   },
 
   // 1. WEBHOOKS (Make.com -> Google Sheets / Email / CRM)
@@ -29,154 +28,170 @@ window.EST_CONFIG = {
     email: 'info@comprafacilenchina.com',
   },
 
-  // 3. PARÁMETROS INTERNOS DE CÁLCULO (NO SE EXPONEN COMO TARIFA UNITARIA)
+  // 3. PARÁMETROS DE CÁLCULO
   pricing: {
-    ddpRatePerCbmCop: 4000000, // Base interna oculta Ruta Marítima DDP (COP / CBM)
-    mlCommissionRate: 0.20,    // 20% comisión estimada Mercado Libre
+    ddpRatePerCbmCop: 4000000, // Referencia estimada LATAM (COP / CBM)
+    minOrderUsd: 1000,         // Pedido mínimo consolidado
+    commissionLowRate: 0.07,   // 7% hasta 10.000 USD
+    commissionHighRate: 0.06,  // 6% superior a 10.000 USD
+    commissionThresholdUsd: 10000,
+    mlCommissionRate: 0.20,    // 20% comisión estimada Mercado Libre CO
     cnyToCop: 590,             // Referencia 1 CNY -> COP
     usdToCop: 4250,            // Referencia 1 USD -> COP
   },
 
   // 4. MULTI-MONEDA PARA LA CALCULADORA 1688 (LATAM + ESPAÑA + USD)
-  // copPerUnit: cuántos COP equivale 1 unidad de esta moneda (para convertir
-  // automáticamente tanto los Yuanes como el flete marítimo DDP base en COP).
+  // Nota: España (EUR) tiene ddpPending: true porque la tarifa DDP real está por confirmar.
   currencies: {
     COP: {
       code: 'COP',
       label: 'Colombia (COP)',
+      country: 'Colombia',
       locale: 'es-CO',
       copPerUnit: 1,
       decimals: 0,
+      ddpPending: false,
     },
     MXN: {
       code: 'MXN',
       label: 'México (MXN)',
+      country: 'México',
       locale: 'es-MX',
       copPerUnit: 215,
       decimals: 2,
+      ddpPending: false,
     },
     CLP: {
       code: 'CLP',
       label: 'Chile (CLP)',
+      country: 'Chile',
       locale: 'es-CL',
       copPerUnit: 4.45,
       decimals: 0,
+      ddpPending: false,
     },
     PEN: {
       code: 'PEN',
       label: 'Perú (PEN · Soles)',
+      country: 'Perú',
       locale: 'es-PE',
       copPerUnit: 1135,
       decimals: 2,
+      ddpPending: false,
     },
     ARS: {
       code: 'ARS',
       label: 'Argentina (ARS)',
+      country: 'Argentina',
       locale: 'es-AR',
       copPerUnit: 4.1,
       decimals: 0,
+      ddpPending: false,
     },
     USD: {
       code: 'USD',
-      label: 'Dólar (USD)',
+      label: 'Dólar / Otros LATAM (USD)',
+      country: 'Latinoamérica',
       locale: 'en-US',
       copPerUnit: 4250,
       decimals: 2,
+      ddpPending: false,
     },
     EUR: {
       code: 'EUR',
-      label: 'España / Europa (EUR)',
+      label: 'España (EUR · flete por confirmar)',
+      country: 'España',
       locale: 'es-ES',
       copPerUnit: 4600,
       decimals: 2,
+      ddpPending: true,
     },
   },
 
-  // 5. ARCHIVOS MULTIMEDIA (MP4/WebM 720p, < 3MB)
+  // 5. ARCHIVOS MULTIMEDIA
   media: {
     heroVideo: 'assets/media/hero-robot.mp4',
     heroPoster: 'assets/media/hero-robot-poster.jpg',
-    unlockModalVideo: 'assets/media/desbloqueo-modal.mp4',
   },
 
-  // 6. CHAT / ASESORÍA EN VIVO (Equipo Easy Shopping CF — listo para conectar API de chatbot)
+  // 6. ASISTENTE VIRTUAL (Linda Wang — avatar/asistente virtual, NO persona real)
   liveAvatar: {
     enabled: true,
-    provider: 'demo', // Cambiar a 'api' al conectar tu endpoint de chatbot en Railway o Make
-    chatEndpoint: '', // Ej: '/api/chat' o URL de webhook de Make/n8n
-    avatarName: 'Equipo Easy Shopping (CF)',
-    avatarRole: 'Asesoría 1688 & Logística Marítima',
+    provider: 'demo',
+    chatEndpoint: '',
+    avatarName: 'Linda Wang',
+    avatarRole: 'Asistente virtual · Compra Fácil en China',
     greeting:
-      'Hola, bienvenido a Easy Shopping Trade Co. (CF). Te ayudamos a cotizar productos de 1688 en tu moneda local con ruta marítima DDP hacia Latinoamérica y España, o a validar fábricas en China. ¿Qué producto quieres analizar?',
+      'Hola, soy Linda Wang, tu asistente virtual de Compra Fácil en China. Puedo resolver tus dudas sobre el pedido mínimo de 1.000 USD consolidado, nuestra comisión (7% o 6%), búsqueda en 1688 y envío marítimo DDP (45–60 días). ¿Qué necesitas consultar?',
     quickPrompts: [
       {
-        label: '¿Cuánto tarda una operación completa?',
+        label: '¿Cuánto cobran de comisión?',
         reply:
-          'Compra y envío marítimo puerta a puerta: 45 a 60 días. Venta del inventario: ~1 mes. En unos 3 meses completas toda la operación con tu ganancia.',
+          'Cobramos 7% del valor de la mercancía en pedidos de hasta 10.000 USD, y 6% en pedidos superiores a 10.000 USD. El flete marítimo DDP se cotiza aparte según país, peso y volumen, y te enviamos el total por escrito antes de pagar.',
       },
       {
-        label: '¿Puede importar una persona natural?',
+        label: '¿Cuál es el pedido mínimo?',
         reply:
-          'Sí, cualquier persona natural puede importar sin necesidad de empresa registrada. Consolidamos tu carga en contenedores semanales de 40 pies y entregamos puerta a puerta.',
+          'El pedido mínimo es de 1.000 USD en total, consolidando todos los productos que quieras en un solo envío. No hay cantidad mínima por producto: en 1688 puedes comprar incluso 1 unidad de cada modelo.',
       },
       {
-        label: '¿Cómo protegen mi dinero en China?',
+        label: '¿Cuánto tarda el envío DDP?',
         reply:
-          'Verificamos la fábrica real, hacemos inspección con foto y video en nuestra bodega y pedimos tu aceptación antes de embarcar. Si hay fallas, devolvemos directo al fabricante en China.',
+          'El envío marítimo DDP (impuestos incluidos) tarda típicamente de 45 a 60 días hasta tu ciudad en Latinoamérica o España. Antes de embarcar te enviamos fotos y vídeo de inspección.',
       },
     ],
   },
 
-  // 7. ACOMPAÑAMIENTO Y COMPRA DIRECTA (TAB 2 DEL MÓDULO HÍBRIDO)
+  // 7. FASES DEL SERVICIO (CÓMO FUNCIONA)
   consultingServices: [
     {
-      code: 'SVC.01',
-      title: 'Auditoría y Validación de Fábricas 1688',
-      tag: 'Cero Revendedores',
+      code: 'PASO 01',
+      title: 'Búsqueda y verificación en 1688',
+      tag: 'En chino directo',
       description:
-        'Verificamos licencias comerciales chinas, capacidad real de producción y trazabilidad de fabricantes en Shenzhen, Dongguan, Guangzhou y Yiwu antes de que gires capital.',
-      specs: ['Verificación real de licencia y planta en China', 'Evidencia fotográfica y video en planta', 'Comparativa directa con fabricantes'],
+        'Buscamos tu producto en 1688.com, filtramos intermediarios y negociamos en chino directamente con el proveedor antes de comprar.',
+      specs: ['Búsqueda por foto o enlace de 1688', 'Verificación del proveedor antes del pago', 'Sin cantidad mínima por producto'],
     },
     {
-      code: 'SVC.02',
-      title: 'Inspección con Foto y Video en China',
-      tag: 'Aprobación Antes de Embarcar',
+      code: 'PASO 02',
+      title: 'Inspección con fotos y vídeo antes de embarcar',
+      tag: 'Evidencia previa',
       description:
-        'Revisamos encendido, funcionamiento, calidad y empaque en nuestra bodega en China. Recibes foto y video para tu aprobación antes de embarcar; si hay fallas, lo devolvemos directo al fabricante.',
-      specs: ['Inspección con foto y video en nuestra bodega', 'Tu aceptación obligatoria antes de embarcar', 'Devolución directa al proveedor si hay fallas'],
+        'Recibimos toda tu mercancía en bodega en China, revisamos estado y empaque y te enviamos fotos y vídeo para tu revisión antes de embarcar.',
+      specs: ['Fotos y vídeo reales antes del envío', 'Consolidación de todos tus modelos en un solo bulto', 'Gestión de devolución en origen si se detecta un fallo'],
     },
     {
-      code: 'SVC.03',
-      title: 'Productos con tu Marca o Sin Marca',
-      tag: 'Tu Marca o Sin Marca',
+      code: 'PASO 03',
+      title: 'Cotización cerrada por escrito',
+      tag: 'Total transparente',
       description:
-        'Pasa de competir por precio a importar tu propia línea tecnológica desde 1688 y fábricas directas: puedes traer productos listos sin marca o personalizados con tu logotipo, empaque propio y manuales en español.',
-      specs: ['Productos listos sin marca o con tu logotipo y empaque', 'Negociación de cantidades mínimas reducidas', 'Protección de especificaciones'],
+        'Ves exactamente cuánto cuesta la mercancía, nuestra comisión (7% o 6%) y el flete marítimo DDP según tu país, peso y volumen antes de pagar.',
+      specs: ['7% hasta 10.000 USD · 6% sobre 10.000 USD', 'Pedido mínimo 1.000 USD consolidado', 'Total puesto en tu ciudad por escrito'],
     },
     {
-      code: 'SVC.04',
-      title: 'Logística Marítima Consolidada DDP',
-      tag: 'China → LATAM & España',
+      code: 'PASO 04',
+      title: 'Envío marítimo DDP con seguimiento',
+      tag: '45–60 días',
       description:
-        'Reunimos pedidos de múltiples proveedores de 1688 en una sola carga marítima optimizada y entregamos puerta a puerta con nacionalización incluida.',
-      specs: ['Compra y envío puerta a puerta en 45 a 60 días', 'Cualquier persona natural puede importar', 'Consolidación multi-proveedor y costo cerrado'],
+        'Consolidamos tu pedido en un único envío marítimo DDP (impuestos incluidos) hacia Latinoamérica o España con seguimiento hasta la entrega.',
+      specs: ['Impuestos incluidos (DDP)', 'Tiempo típico: 45–60 días', 'Atención para Latinoamérica y España'],
     },
   ],
 
-  // 8. MÓDULOS DE VIDEO — EL SISTEMA 1688 (HeyGen / YouTube / MP4)
+  // 8. GUÍAS PRÁCTICAS — EL SISTEMA 1688
   academyModules: [
     {
       id: 'mod-1',
       number: '01',
       duration: '01:00',
-      tag: 'Despertar',
-      title: '1688 ya acepta tarjeta, pero ahí pierden dinero los novatos',
+      tag: 'Inicio',
+      title: 'Por qué pagar en 1688 no es suficiente para importar bien',
       summary:
-        'Por qué pagarle a una fábrica en 1688 es solo el 10% del trabajo y cómo evitar perder tu inversión en calidad o fletes aéreos costosos.',
+        'Qué implica realmente comprar en 1688.com: verificación del proveedor, consolidación y envío marítimo DDP.',
       takeaways: [
-        'Diferencia real de precios entre Alibaba (extranjeros) y 1688 (fábricas internas).',
-        'Por qué el proveedor en 1688 NO exporta ni nacionaliza en tu país.',
-        'Cómo la ruta marítima consolidada DDP dispara tu margen neto.',
+        'Diferencia de precios entre Alibaba y el mercado interno 1688.',
+        'Por qué un proveedor en 1688 no gestiona tu envío ni impuestos hasta tu ciudad.',
+        'Cómo consolidar todo desde 1.000 USD sin cantidades mínimas por producto.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod1.mp4',
       youtubeEmbedUrl: '',
@@ -186,13 +201,13 @@ window.EST_CONFIG = {
       number: '02',
       duration: '01:15',
       tag: 'Búsqueda',
-      title: 'Cómo encontrar fábricas en 1688 por foto (sin hablar chino)',
+      title: 'Cómo encontrar proveedores en 1688 por foto (sin hablar chino)',
       summary:
-        'Toma cualquier producto ganador de Mercado Libre o Amazon y ubica a su fabricante directo en 1688 en menos de 30 segundos.',
+        'Ubica modelos en 1688 y evalúa si son adecuados para importar según su precio y dimensiones.',
       takeaways: [
-        'Configuración rápida de la app de 1688 en español.',
-        'Uso estratégico de búsqueda por imagen para saltar intermediarios.',
-        'Cómo comparar rangos de precio por volumen (cantidad mínima) y variables.',
+        'Uso práctico de búsqueda por imagen en 1688.',
+        'Comparar precios y medidas del empaque antes de decidir.',
+        'Comprar desde 1 unidad de cada modelo al consolidar tu pedido.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod2.mp4',
       youtubeEmbedUrl: '',
@@ -201,14 +216,14 @@ window.EST_CONFIG = {
       id: 'mod-3',
       number: '03',
       duration: '01:20',
-      tag: 'Validación',
-      title: 'Fábrica real vs. revendedor: el filtro técnico en tecnología',
+      tag: 'Inspección',
+      title: 'Qué revisamos antes de embarcar tu mercancía',
       summary:
-        'Las señales clave dentro del perfil de 1688 y qué verificaciones físicas exigimos antes de liberar un lote tecnológico.',
+        'Cómo verificamos al proveedor y documentamos tu pedido con fotos y vídeo antes del envío marítimo.',
       takeaways: [
-        'Lectura de antigüedad, sello de fábrica verificada y tasa de recompra.',
-        'Por qué en electrónica y baterías las fotos del catálogo no son garantía.',
-        'Inspección con foto y video, tu aprobación previa y devolución al fabricante si hay fallas.',
+        'Verificación básica de trayectoria y reputación del proveedor en 1688.',
+        'Fotos y vídeo de inspección en China antes de embarcar.',
+        'Qué ocurre si un artículo llega con defectos a bodega antes del zarpe.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod3.mp4',
       youtubeEmbedUrl: '',
@@ -217,14 +232,14 @@ window.EST_CONFIG = {
       id: 'mod-4',
       number: '04',
       duration: '01:10',
-      tag: 'Finanzas',
-      title: 'La trampa del novato: calcular tu costo real puesto en destino',
+      tag: 'Volumen',
+      title: 'Producto pequeño, ganancia grande: cómo evitar el error del volumen',
       summary:
-        'Convierte yuanes (CNY) a tu moneda local, suma la ruta marítima DDP según medidas exactas y calcula tu margen de ganancia real antes de comprar.',
+        'Por qué un producto barato y voluminoso pierde margen en el flete, y cómo elegir artículos compactos.',
       takeaways: [
-        'Cómo influye el volumen del empaque en tu ganancia real al importar por mar.',
-        'Uso de nuestra Calculadora 1688 multi-moneda (COP, MXN, CLP, PEN, ARS, USD, EUR).',
-        'Cómo encontrar productos donde duplicas o triplicas tu inversión.',
+        'Ejemplo real: coche teledirigido de 10 ¥ con caja 30×25×20 cm y transporte de 60.',
+        'Por qué auriculares, micrófonos o relojes dejan más margen por unidad.',
+        'Uso de nuestra Calculadora 1688 para estimar costos antes de comprar.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod4.mp4',
       youtubeEmbedUrl: '',
@@ -233,67 +248,34 @@ window.EST_CONFIG = {
       id: 'mod-5',
       number: '05',
       duration: '01:15',
-      tag: 'Ejecución',
-      title: 'Consolidación marítima en bodega y entrega puerta a puerta (DDP)',
+      tag: 'Envío DDP',
+      title: 'Consolidación en un solo envío marítimo DDP (45–60 días)',
       summary:
-        'Reúne pedidos de varias fábricas de 1688 en un solo embarque marítimo asegurado hacia Latinoamérica o España.',
+        'Cómo reunimos tus compras de distintos proveedores de 1688 en un único envío con seguimiento.',
       takeaways: [
-        'Recepción en bodega de China y consolidación multi-proveedor.',
-        'Empaque reforzado para tecnología y gestión segura de baterías.',
-        'Entrega puerta a puerta sin trámites aduaneros complejos.',
+        'Consolidación multi-proveedor desde 1.000 USD en total.',
+        'Comisión clara: 7% hasta 10.000 USD y 6% en pedidos mayores.',
+        'Envío marítimo DDP con impuestos incluidos y seguimiento.',
       ],
       videoSrc: 'assets/media/sistema-1688-mod5.mp4',
       youtubeEmbedUrl: '',
     },
   ],
 
-  // 9. PRUEBA SOCIAL (Videos reales con Mute/Unmute)
-  testimonials: [
-    {
-      id: 'case-1',
-      category: 'Tecnología · Carga Rápida',
-      clientName: 'Andrés M. — Bogotá',
-      headline: 'De comprar en distribuidores locales a importar por mar directo de 1688 con 2.4x de retorno',
-      metric: '+140% de ganancia real',
-      quote: '“Cambiar de aéreo a ruta marítima DDP nos disparó el margen por unidad y nos quitó el miedo a la aduana.”',
-      videoSrc: 'assets/media/testimonio-tech-1.mp4',
-    },
-    {
-      id: 'case-2',
-      category: 'Audio y Accesorios Tech',
-      clientName: 'Camila R. — Medellín',
-      headline: 'Primera importación consolidada desde 4 proveedores distintos de 1688',
-      metric: '0 unidades defectuosas',
-      quote: '“La inspección previa en China nos salvó un lote completo con empaques dañados antes de embarcar.”',
-      videoSrc: 'assets/media/testimonio-tech-2.mp4',
-    },
-    {
-      id: 'case-3',
-      category: 'Juguetería & Escala Comercial',
-      clientName: 'Carlos V. — Cali / Madrid',
-      headline: 'De pedidos pequeños con Compra Fácil a cargas marítimas recurrentes',
-      metric: '5 años importando',
-      quote: '“Pasamos de mover mercancía de remates a escalar líneas rentables con respaldo real en China.”',
-      videoSrc: 'assets/media/testimonio-jugueteria.mp4',
-    },
-  ],
-
-  // --------------------------------------------------------------------------
-  // 8. Proveedores Verificados Gratis (videos de empresa y enlaces 1688)
-  // --------------------------------------------------------------------------
+  // 9. FÁBRICAS EN CHINA CON VIDEO (sin prometer testimonios no verificados)
   verifiedSuppliers: [
     {
       id: 'sup-1',
-      code: 'PROV-01',
+      code: 'FÁBRICA 01',
       city: 'Hengshui, Hebei · Sede Tíbet',
       sector: 'Oxigenación & Cámaras Hiperbáricas',
       name: 'Ali Owei Technology Group (亚欧威科)',
       summary:
-        'Fabricante directo en China (16 años en 1688, 100% valoraciones positivas) especializado en generadores de oxígeno para zonas de altitud, equipos difusos de 10 a 150 L, oxigenadores domésticos y cámaras hiperbáricas.',
+        'Fabricante en China (16 años en 1688, 100% valoraciones positivas en su ficha) especializado en generadores de oxígeno, equipos difusos de 10 a 150 L, oxigenadores domésticos y cámaras hiperbáricas.',
       highlights: [
         '16 años en 1688 · Fabricación propia y 100% valoraciones positivas',
-        'Equipos innovadores: generadores PSA, oxigenadores (10–150 L) y cámaras hiperbáricas',
-        'Planta en Hengshui (Hebei) · 23% tasa de recompra y presencia en +40 países',
+        'Equipos: generadores PSA, oxigenadores (10–150 L) y cámaras hiperbáricas',
+        'Planta en Hengshui (Hebei) · 23% tasa de recompra',
       ],
       videoSrc: 'assets/media/proveedor-1.mp4',
       hasVideo: true,
@@ -303,16 +285,16 @@ window.EST_CONFIG = {
     },
     {
       id: 'sup-2',
-      code: 'PROV-02',
+      code: 'FÁBRICA 02',
       city: 'Zhongshan, Guangdong',
       sector: 'Accesorios Móvil & Soportes MagSafe',
       name: 'Zhongshan Feiyu Tech · YOUFO (幽浮)',
       summary:
-        'Fábrica real verificada (13 años en 1688, planta de 5.063 m²) especializada en soportes magnéticos MagSafe para carro, soportes plegables con patente de diseño, brazos para transmisiones en vivo y cargadores inalámbricos.',
+        'Fábrica en 1688 (13 años, planta de 5.063 m²) especializada en soportes magnéticos MagSafe para coche, soportes plegables, brazos para transmisiones y cargadores inalámbricos.',
       highlights: [
         '13 años en 1688 · 54% tasa de recompra y 96% entrega puntual',
-        'Verificación profunda SGS, 64 patentes/registros y 133 productos (15–99 CNY)',
-        'Pedido desde 1 pieza sin marca o personalización con tu marca propia',
+        'Verificación SGS, 64 registros de propiedad intelectual y 133 productos',
+        'Compra desde 1 pieza sin marca o personalización con tu marca',
       ],
       videoSrc: 'assets/media/proveedor-2.mp4',
       hasVideo: true,
@@ -321,16 +303,16 @@ window.EST_CONFIG = {
     },
     {
       id: 'sup-3',
-      code: 'PROV-03',
+      code: 'FÁBRICA 03',
       city: 'Yiwu, Zhejiang',
       sector: 'Cuidado Personal & Estética',
       name: 'Yiwu Kemei Appliances · KEMEI (科美)',
       summary:
-        'Fábrica real verificada (21 años en 1688, planta de 7.400 m², n.º 1 en su categoría) especializada en cortapelos profesionales digitales y sin escobillas, afeitadoras, planchas, secadores y línea de estética para mascotas.',
+        'Fábrica en 1688 (21 años, planta de 7.400 m²) especializada en cortapelos profesionales digitales y sin escobillas, afeitadoras, planchas, secadores y estética para mascotas.',
       highlights: [
         '21 años en 1688 · 100% entrega puntual, 64% recompra y verificación SGS',
-        '557 productos (certificación CE y +60 patentes) exportados a +100 países',
-        'Pedido desde 5 piezas en destacados o línea personalizada con tu marca',
+        '557 productos (CE y +60 patentes) exportados a +100 países',
+        'Desde 5 piezas en destacados o línea personalizada con tu marca',
       ],
       videoSrc: 'assets/media/proveedor-3.mp4',
       hasVideo: true,

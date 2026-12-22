@@ -3,7 +3,7 @@
  * GANANCIAS REALES 1688 — DATOS REALES DE 1688 + MERCADO LIBRE COLOMBIA
  * ============================================================================
  * Los 4 productos utilizan exactamente los datos, fotos reales, enlaces de
- * 1688.com y Mercado Libre Colombia suministrados por Easy Shopping Trade Co.
+ * 1688.com y Mercado Libre Colombia suministrados por Compra Fácil en China.
  */
 
 window.EST_PRODUCTS = [
