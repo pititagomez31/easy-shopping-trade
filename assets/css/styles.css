@@ -3182,6 +3182,331 @@ textarea.input {
   letter-spacing: -0.02em;
 }
 
+/* ==========================================================================
+   V2 MODELO ACOMPAÑAMIENTO — 6 PASOS, DESGLOSE AMAZON, CALCULADORA MULTI-FILA
+   ========================================================================== */
+
+.hero-summary-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hero-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.hero-summary-row strong {
+  color: #ffffff;
+  font-family: var(--font-mono);
+}
+
+.hero-summary-row.is-highlight {
+  background: rgba(255, 80, 0, 0.12);
+  border-color: rgba(255, 80, 0, 0.42);
+  color: #ffffff;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.step-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 80, 0, 0.16);
+  border: 1px solid rgba(255, 80, 0, 0.42);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.step-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.amazon-eq {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .amazon-eq {
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1.1fr;
+  }
+}
+
+.amazon-eq-box {
+  padding: 0.95rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.amazon-eq-box.is-total {
+  background: rgba(255, 80, 0, 0.14);
+  border-color: rgba(255, 80, 0, 0.48);
+}
+
+.amazon-eq-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.amazon-eq-box span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.amazon-op {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+/* Calculadora autorrellenable multi-fila (móvil primero) */
+.mcalc-shell {
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 960px) {
+  .mcalc-shell {
+    padding: 1.75rem;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.mcalc-country-bar {
+  margin-bottom: 1rem;
+}
+
+.mcalc-rows {
+  display: grid;
+  gap: 1rem;
+}
+
+.mcalc-row {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mcalc-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mcalc-row-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mcalc-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  color: #fca5a5;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mcalc-remove-btn:hover {
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.mcalc-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .mcalc-fields-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mcalc-span-2 {
+  grid-column: span 2;
+}
+
+.mcalc-field .input {
+  min-height: 2.85rem;
+  font-size: 0.95rem;
+}
+
+.mcalc-row-alert {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mcalc-add-btn {
+  margin-top: 0.9rem;
+  width: 100%;
+  min-height: 3rem;
+}
+
+.mcalc-summary {
+  padding: 1.35rem;
+  border-radius: 0.95rem;
+  background: linear-gradient(180deg, rgba(255, 80, 0, 0.08) 0%, rgba(10, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 80, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+@media (min-width: 960px) {
+  .mcalc-summary {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.mcalc-total-big {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.mcalc-total-local {
+  font-size: 0.88rem;
+  color: var(--emerald-400);
+  font-weight: 700;
+}
+
+.mcalc-warnings {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.mcalc-warning-item {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  color: #fde68a;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.guarantees-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .guarantees-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .guarantees-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.guarantee-card {
+  padding: 1.3rem;
+}
+
+.guarantee-card h3 {
+  margin: 0.5rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.guarantee-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
