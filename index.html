@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261227">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261228">
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -309,19 +309,51 @@
     </section>
 
     <!-- ====================================================================
-         5. CALCULADORA AUTORRELLENABLE MULTI-FILA (PIEZA CENTRAL)
+         5. HOJA DE PROYECTO (PIEZA CENTRAL · SIN REGISTRO)
          ==================================================================== -->
     <section id="calculadora" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="sys-tag">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>CALCULADORA AUTORRELLENABLE · SIN REGISTRO</span>
+            <span>HOJA DE PROYECTO · GUARDADO AUTOMÁTICO</span>
           </div>
-          <h2 class="section-title">Calcula <span class="text-gradient-accent">tu total en tu puerta</span></h2>
+          <h2 class="section-title">Crea tu <span class="text-gradient-accent">hoja de proyecto</span></h2>
           <p class="section-subtitle">
-            Añade los productos que quieres comprar en 1688 y obtén al instante tu estimación completa <strong>sin registrarte ni contactarnos</strong>.
+            Tu primera importación empieza con una lista, no con un pago. Añade los productos que quieres traer de 1688, como en un carrito de compra. Calculamos todo: tu compra + nuestro servicio + el transporte hasta tu puerta. Sin registro y sin compromiso. Guárdala, compártela con quien tú quieras, revísala con calma. Cuando estés listo, nos la envías con un botón y empezamos.
           </p>
+        </div>
+
+        <!-- Barra de proyecto: nombre, selector de escenarios y duplicar -->
+        <div class="glass-card sheet-toolbar reveal">
+          <div class="sheet-toolbar-field">
+            <label class="field-label" for="proj-name">Nombre de tu proyecto</label>
+            <input id="proj-name" class="input" type="text" placeholder="Ej: Mi tienda de tecnología" value="Mi tienda de tecnología">
+          </div>
+          <div class="sheet-toolbar-field">
+            <label class="field-label" for="proj-switcher">Tus listas guardadas</label>
+            <select id="proj-switcher" class="input"></select>
+          </div>
+          <div class="sheet-toolbar-actions">
+            <button type="button" id="proj-duplicate-btn" class="btn btn-secondary btn-sm">
+              Duplicar lista
+            </button>
+            <button type="button" id="proj-delete-btn" class="mcalc-remove-btn" style="display:none;min-height:2.45rem;">
+              Borrar copia
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso hacia 1.000 USD -->
+        <div id="sheet-progress-wrap" class="glass-card sheet-progress-wrap reveal" aria-live="polite">
+          <div class="sheet-progress-head">
+            <strong id="sheet-progress-text">Tu proyecto está listo para revisar.</strong>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-secondary);">Mínimo: 1.000 USD en total</span>
+          </div>
+          <div class="sheet-progress-track">
+            <div id="sheet-progress-fill" class="sheet-progress-fill" style="width:100%;"></div>
+          </div>
+          <span class="mono" style="font-size:0.72rem;color:var(--emerald-400);">✓ Se guarda automáticamente en tu navegador (sin registro)</span>
         </div>
 
         <div class="glass-card mcalc-shell reveal">
@@ -362,21 +394,40 @@
 
             <div>
               <span class="mono" style="display:block;font-size:0.7rem;color:var(--text-secondary);text-transform:uppercase;">
-                Total estimado en tu puerta
+                Total en tu puerta (estimación)
               </span>
               <div id="mcalc-total-usd" class="mcalc-total-big mono">$0.00</div>
               <div id="mcalc-total-local" class="mcalc-total-local mono"></div>
             </div>
 
+            <div id="mcalc-profit-box" class="sheet-profit-box" style="display:none;">
+              <p id="mcalc-profit-text" style="margin:0;font-size:0.88rem;color:#fff;line-height:1.45;"></p>
+              <small style="display:block;margin-top:0.25rem;font-size:0.72rem;color:var(--text-secondary);">Estimación orientativa, no es una promesa.</small>
+            </div>
+
             <div id="mcalc-warnings" class="mcalc-warnings" style="display:none;"></div>
 
-            <p style="margin:0;font-size:0.76rem;color:var(--text-secondary);line-height:1.45;">
-              Estimación orientativa basada en las medidas que ingreses. El total exacto de transporte va por escrito antes de pagar nuestro servicio.
-            </p>
+            <!-- 3 BOTONES SEPARADOS -->
+            <div class="sheet-actions">
+              <a id="btn-save-my-wa" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-secondary sheet-btn">
+                Guardarlo en mi WhatsApp
+              </a>
+              <button type="button" id="btn-open-email-sheet" class="btn btn-secondary sheet-btn">
+                Enviar mi hoja por correo
+              </button>
+              <a id="btn-send-review-wa" href="https://wa.me/8615309284441" target="_blank" rel="noopener" class="btn btn-primary sheet-btn">
+                Enviar mi lista para revisión gratuita
+              </a>
+            </div>
 
-            <a id="mcalc-wa-btn" href="https://wa.me/8615309284441" target="_blank" rel="noopener" class="btn btn-primary" style="min-height:3rem;">
-              Enviarme este cálculo por WhatsApp
-            </a>
+            <div id="sheet-ready-hook" class="sheet-review-hook">
+              <p style="margin:0;font-size:0.83rem;color:#fff;line-height:1.5;">
+                <strong>¿Quieres que revisemos tu lista antes de comprar?</strong> Envíanos tu hoja de proyecto y te decimos gratis qué producto te puede comer la ganancia por el espacio que ocupa y cuál está bien elegido. Sin compromiso.
+              </p>
+              <p style="margin:0.45rem 0 0;font-size:0.75rem;color:var(--text-secondary);line-height:1.45;">
+                Revisamos tu lista; no buscamos, cotizamos ni compramos productos por ti.
+              </p>
+            </div>
           </aside>
         </div>
       </div>
@@ -660,6 +711,26 @@
     </div>
   </div>
 
+  <!-- MODAL CORREO / PDF HOJA DE PROYECTO -->
+  <div id="sheet-email-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-email-title">
+    <div class="modal-dialog" style="max-width:30rem;">
+      <button type="button" id="sheet-email-close" class="modal-close" aria-label="Cerrar ventana">×</button>
+      <div class="modal-body">
+        <span class="chip chip-accent mono" style="margin-bottom:0.65rem;">Hoja de proyecto en PDF</span>
+        <h3 id="sheet-email-title" class="modal-title">Enviar mi hoja por correo</h3>
+        <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem;">
+          Te enviamos tu hoja de proyecto en PDF, con tu total en puerta, para que la compartas y la revises cuando quieras.
+        </p>
+        <form id="sheet-email-form" novalidate>
+          <label for="sheet-email-input" class="field-label" style="display:block;margin-bottom:0.35rem;font-size:0.84rem;color:var(--text-secondary);">Tu correo electrónico</label>
+          <input id="sheet-email-input" class="input" type="email" autocomplete="email" placeholder="tunombre@correo.com" required style="margin-bottom:0.85rem;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Recibir mi hoja en PDF</button>
+          <p id="sheet-email-feedback" style="margin-top:0.75rem;font-size:0.85rem;min-height:1.2em;color:var(--accent-light);" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- LINDA WANG — ASISTENTE VIRTUAL (NO PERSONA REAL) -->
   <aside class="avatar-widget-root" aria-label="Linda Wang, asistente virtual de Compra Fácil en China">
     <div id="avatar-drawer" class="avatar-drawer" role="dialog" aria-label="Linda Wang, tu asistente virtual">
@@ -700,8 +771,10 @@
     </button>
   </aside>
 
-  <script src="assets/js/config.js?v=20261227" defer></script>
-  <script src="assets/js/products.js?v=20261227" defer></script>
-  <script src="assets/js/app.js?v=20261227" defer></script>
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+
+  <script src="assets/js/config.js?v=20261228" defer></script>
+  <script src="assets/js/products.js?v=20261228" defer></script>
+  <script src="assets/js/app.js?v=20261228" defer></script>
 </body>
 </html>

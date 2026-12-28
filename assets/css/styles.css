@@ -3507,6 +3507,151 @@ textarea.input {
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   HOJA DE PROYECTO (TOOLBAR, PROGRESO, GANANCIA, 3 BOTONES, PDF IMPRIMIBLE)
+   ========================================================================== */
+
+.sheet-toolbar {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+@media (min-width: 768px) {
+  .sheet-toolbar {
+    grid-template-columns: 1.2fr 1fr auto;
+  }
+}
+
+.sheet-toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sheet-progress-wrap {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sheet-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.sheet-progress-track {
+  width: 100%;
+  height: 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.sheet-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff6a00, #ff9b4a);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.sheet-progress-wrap.is-ready .sheet-progress-fill {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.sheet-profit-box {
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.7rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+}
+
+.sheet-actions {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sheet-btn {
+  width: 100%;
+  min-height: 2.95rem;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.sheet-review-hook {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sheet-review-hook.is-ready {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* Vista de impresión PDF limpia */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body > *:not(#print-sheet) {
+    display: none !important;
+  }
+  #print-sheet {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+  }
+  #print-sheet .ps-header h1 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: #d9420a;
+  }
+  #print-sheet .ps-header p {
+    margin: 2px 0;
+    font-size: 12px;
+  }
+  #print-sheet .ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 12px;
+  }
+  #print-sheet .ps-table th,
+  #print-sheet .ps-table td {
+    border: 1px solid #d1d5db;
+    padding: 8px;
+    text-align: left;
+  }
+  #print-sheet .ps-table th {
+    background: #f3f4f6;
+  }
+  #print-sheet .ps-totals h2 {
+    margin: 10px 0 4px;
+    color: #d9420a;
+  }
+  #print-sheet .ps-next {
+    margin-top: 20px;
+    font-size: 12px;
+    border-top: 1px solid #d1d5db;
+    padding-top: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
