@@ -82,10 +82,10 @@
           url: 'https://detail.1688.com/offer/1073544561058.html',
           qty: 80,
           priceUsd: 2.36,
-          l: 13,
-          w: 9,
-          h: 4,
-          kg: 0.15,
+          l: 12,
+          w: 8,
+          h: 3.5,
+          kg: 0.07,
           salePriceUsd: 16.11,
         },
         {
@@ -97,7 +97,7 @@
           l: 7,
           w: 4.5,
           h: 3.5,
-          kg: 0.08,
+          kg: 0.03,
           salePriceUsd: 4.24,
         },
         {
@@ -106,10 +106,10 @@
           url: 'https://detail.1688.com/offer/965361234518.html',
           qty: 120,
           priceUsd: 0.97,
-          l: 13,
-          w: 10,
-          h: 3,
-          kg: 0.09,
+          l: 12,
+          w: 9,
+          h: 2.5,
+          kg: 0.04,
           salePriceUsd: 10.31,
         },
         {
@@ -350,6 +350,11 @@
     const serviceUsd = subtotalUsd * tier.rate;
     const totalUsd = subtotalUsd + serviceUsd + totalShipUsd;
     const estimatedProfitUsd = projectedRevenueUsd - totalUsd;
+    const eurRate = CONFIG.pricing.eurToUsd || 1.08;
+    const totalShipEur = totalShipUsd / eurRate;
+    const totalEur = totalUsd / eurRate;
+    const projectedRevenueEur = projectedRevenueUsd / eurRate;
+    const estimatedProfitEur = estimatedProfitUsd / eurRate;
 
     return {
       country,
@@ -358,14 +363,18 @@
       tier,
       serviceUsd,
       totalShipUsd,
+      totalShipEur,
       totalCbm,
       totalBillableKg,
       totalUsd,
+      totalEur,
       missingDimsCount,
       bulkyCount,
       hasSalePrices,
       projectedRevenueUsd,
+      projectedRevenueEur,
       estimatedProfitUsd,
+      estimatedProfitEur,
       rowDetails,
     };
   }
@@ -387,13 +396,23 @@
       '',
       `Tu compra en 1688: ${t.subtotalUsd.toFixed(2)} USD`,
       `Nuestro servicio (${t.tier.label}): ${t.serviceUsd.toFixed(2)} USD`,
-      `Transporte estimado (${t.isSpain ? `${t.totalBillableKg.toFixed(2)} kg fact.` : `${t.totalCbm.toFixed(4)} m³`}): ${t.totalShipUsd.toFixed(2)} USD`,
-      `TOTAL ESTIMADO EN TU PUERTA: ${t.totalUsd.toFixed(2)} USD`,
+      t.isSpain
+        ? `Transporte estimado (${t.totalBillableKg.toFixed(2)} kg fact.): ${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${t.totalShipUsd.toFixed(2)} USD)`
+        : `Transporte estimado (${t.totalCbm.toFixed(4)} m³): ${t.totalShipUsd.toFixed(2)} USD`,
+      t.isSpain
+        ? `TOTAL ESTIMADO EN TU PUERTA: ${formatMoney(t.totalEur, 'EUR', 'es-ES', 2)} (≈ ${t.totalUsd.toFixed(2)} USD)`
+        : `TOTAL ESTIMADO EN TU PUERTA: ${t.totalUsd.toFixed(2)} USD`,
     ];
+
+    if (t.isSpain) {
+      lines.push('Transporte España: 13 €/kg. Total convertido a USD con la tasa de la hoja.');
+    }
 
     if (t.hasSalePrices) {
       lines.push(
-        `Si vendes todo (est.): ${t.projectedRevenueUsd.toFixed(2)} USD · Ganancia est.: ${t.estimatedProfitUsd.toFixed(2)} USD`
+        t.isSpain
+          ? `Si vendes todo (est.): ${formatMoney(t.projectedRevenueEur, 'EUR', 'es-ES', 2)} · Ganancia est.: ${formatMoney(t.estimatedProfitEur, 'EUR', 'es-ES', 2)}`
+          : `Si vendes todo (est.): ${t.projectedRevenueUsd.toFixed(2)} USD · Ganancia est.: ${t.estimatedProfitUsd.toFixed(2)} USD`
       );
     }
 
@@ -470,7 +489,7 @@
               </div>
 
               <div class="mcalc-field mcalc-span-2">
-                <label class="field-label" for="r-sale-${r.id}">Precio venta en tu país (USD, opc.)</label>
+                <label class="field-label" for="r-sale-${r.id}">Precio venta en tu país (USD, opc.) <span class="sale-eur-hint" data-sale-eur="${r.id}"></span></label>
                 <input id="r-sale-${r.id}" class="input mono" type="number" min="0" step="0.01" data-field="salePriceUsd" data-id="${r.id}" value="${r.salePriceUsd || ''}" placeholder="Ej: 15.00">
               </div>
 
@@ -531,6 +550,17 @@
     const t = computeSheetTotals(sheet);
 
     t.rowDetails.forEach(({ row, isBulky }) => {
+      const eurHint = document.querySelector(`[data-sale-eur="${row.id}"]`);
+      if (eurHint) {
+        const saleUsd = Math.max(0, Number(row.salePriceUsd) || 0);
+        if (t.isSpain && saleUsd > 0) {
+          const saleEur = saleUsd / (CONFIG.pricing.eurToUsd || 1.08);
+          eurHint.textContent = `≈ ${formatMoney(saleEur, 'EUR', 'es-ES', 2)}`;
+        } else {
+          eurHint.textContent = '';
+        }
+      }
+
       const alertEl = document.querySelector(`[data-row-alert="${row.id}"]`);
       if (!alertEl) return;
       if (isBulky) {
@@ -577,6 +607,8 @@
     const profitText = document.getElementById('mcalc-profit-text');
     const warningsEl = document.getElementById('mcalc-warnings');
 
+    const spainNoteEl = document.getElementById('mcalc-spain-note');
+
     if (goodsEl) goodsEl.textContent = formatUsd(t.subtotalUsd);
     if (tierLabelEl) tierLabelEl.textContent = `Nuestro servicio (${t.tier.label})`;
     if (serviceEl) serviceEl.textContent = formatUsd(t.serviceUsd);
@@ -590,11 +622,21 @@
         ? `${t.totalBillableKg.toFixed(2)} kg`
         : `${t.totalCbm.toFixed(4)} m³`;
     }
-    if (shipEl) shipEl.textContent = formatUsd(t.totalShipUsd);
-    if (totalUsdEl) totalUsdEl.textContent = formatUsd(t.totalUsd);
+    if (shipEl) {
+      shipEl.textContent = t.isSpain
+        ? `${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.totalShipUsd)})`
+        : formatUsd(t.totalShipUsd);
+    }
+    if (totalUsdEl) {
+      totalUsdEl.textContent = t.isSpain
+        ? formatMoney(t.totalEur, 'EUR', 'es-ES', 2)
+        : formatUsd(t.totalUsd);
+    }
 
     if (totalLocalEl) {
-      if (t.country.currency === 'USD') {
+      if (t.isSpain) {
+        totalLocalEl.textContent = `≈ ${formatUsd(t.totalUsd)} USD`;
+      } else if (t.country.currency === 'USD') {
         totalLocalEl.textContent = '';
       } else {
         const totalLocal = (t.totalUsd * CONFIG.pricing.usdToCop) / t.country.copPerUnit;
@@ -602,10 +644,24 @@
       }
     }
 
+    if (spainNoteEl) {
+      if (t.isSpain) {
+        spainNoteEl.style.display = 'block';
+        spainNoteEl.textContent = 'Transporte España: 13 €/kg. Total convertido a USD con la tasa de la hoja.';
+      } else {
+        spainNoteEl.style.display = 'none';
+        spainNoteEl.textContent = '';
+      }
+    }
+
     if (profitBox && profitText) {
       if (t.hasSalePrices) {
         profitBox.style.display = 'block';
-        profitText.innerHTML = `Si vendes todo: <strong>${formatUsd(t.projectedRevenueUsd)}</strong>. Ganancia estimada: <strong style="color:${t.estimatedProfitUsd >= 0 ? 'var(--emerald-400)' : '#fca5a5'};">${formatUsd(t.estimatedProfitUsd)}</strong>.`;
+        if (t.isSpain) {
+          profitText.innerHTML = `Si vendes todo: <strong>${formatMoney(t.projectedRevenueEur, 'EUR', 'es-ES', 2)}</strong>. Ganancia estimada: <strong style="color:${t.estimatedProfitEur >= 0 ? 'var(--emerald-400)' : '#fca5a5'};">${formatMoney(t.estimatedProfitEur, 'EUR', 'es-ES', 2)}</strong>.`;
+        } else {
+          profitText.innerHTML = `Si vendes todo: <strong>${formatUsd(t.projectedRevenueUsd)}</strong>. Ganancia estimada: <strong style="color:${t.estimatedProfitUsd >= 0 ? 'var(--emerald-400)' : '#fca5a5'};">${formatUsd(t.estimatedProfitUsd)}</strong>.`;
+        }
       } else {
         profitBox.style.display = 'none';
       }
@@ -680,9 +736,10 @@
       <div class="ps-totals">
         <p>Tu compra en 1688: <strong>${formatUsd(t.subtotalUsd)}</strong></p>
         <p>Nuestro servicio (${t.tier.label}): <strong>${formatUsd(t.serviceUsd)}</strong></p>
-        <p>Transporte estimado (impuestos incluidos): <strong>${formatUsd(t.totalShipUsd)}</strong></p>
-        <h2>Total estimado en tu puerta: ${formatUsd(t.totalUsd)}</h2>
-        ${t.hasSalePrices ? `<p>Si vendes todo: <strong>${formatUsd(t.projectedRevenueUsd)}</strong> · Ganancia estimada: <strong>${formatUsd(t.estimatedProfitUsd)}</strong> (estimación, no promesa).</p>` : ''}
+        <p>Transporte estimado (impuestos incluidos): <strong>${t.isSpain ? `${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.totalShipUsd)})` : formatUsd(t.totalShipUsd)}</strong></p>
+        <h2>Total estimado en tu puerta: ${t.isSpain ? `${formatMoney(t.totalEur, 'EUR', 'es-ES', 2)} (≈ ${formatUsd(t.totalUsd)} USD)` : formatUsd(t.totalUsd)}</h2>
+        ${t.isSpain ? '<p><small>Transporte España: 13 €/kg. Total convertido a USD con la tasa de la hoja.</small></p>' : ''}
+        ${t.hasSalePrices ? `<p>Si vendes todo: <strong>${t.isSpain ? formatMoney(t.projectedRevenueEur, 'EUR', 'es-ES', 2) : formatUsd(t.projectedRevenueUsd)}</strong> · Ganancia estimada: <strong>${t.isSpain ? formatMoney(t.estimatedProfitEur, 'EUR', 'es-ES', 2) : formatUsd(t.estimatedProfitUsd)}</strong> (estimación, no promesa).</p>` : ''}
       </div>
       <div class="ps-next">
         <h3>Siguientes pasos</h3>
@@ -1071,6 +1128,21 @@
     const statusLabel = document.getElementById('avatar-status-label');
 
     if (!pill || !drawer) return;
+
+    // En móvil, aparta el botón flotante mientras los 3 botones de la hoja están en pantalla
+    const widgetRoot = pill.closest('.avatar-widget-root');
+    const sheetActions = document.querySelector('.sheet-actions');
+    if (widgetRoot && sheetActions && 'IntersectionObserver' in window) {
+      const mobileTuckObserver = new IntersectionObserver(
+        (entries) => {
+          const isOpen = drawer.classList.contains('is-open');
+          const visible = entries.some((e) => e.isIntersecting);
+          widgetRoot.classList.toggle('is-tucked', visible && !isOpen);
+        },
+        { threshold: 0.1 }
+      );
+      mobileTuckObserver.observe(sheetActions);
+    }
 
     function appendMsg(role, text, waText) {
       if (!transcriptEl) return;
