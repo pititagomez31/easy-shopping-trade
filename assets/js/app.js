@@ -126,15 +126,15 @@
         },
         {
           id: 5,
-          name: 'Auriculares inalámbricos compactos',
-          url: '',
+          name: 'Mini cámara retro con pantalla abatible',
+          url: 'https://qr.1688.com/s/kk1tnhs1',
           qty: 30,
-          priceUsd: 8.0,
-          l: 10,
-          w: 8,
-          h: 4,
-          kg: 0.12,
-          salePriceUsd: 20.0,
+          priceUsd: 8.3,
+          l: 5.3,
+          w: 3.6,
+          h: 3,
+          kg: 0,
+          salePriceUsd: 0,
         },
       ],
     };
@@ -928,8 +928,175 @@
     recalculateAll();
   }
 
-  function addProductToProjectSheet(product) {
+  const IDEAS_CATALOG = [
+    {
+      id: 'idea-cinturon',
+      name: 'Cinturón de luz roja e infrarroja, 80 luces',
+      pitch: 'Bienestar en casa: luz roja y calor para cintura, espalda y hombros.',
+      priceUsd: 10.5,
+      priceLabel: '10,50 USD',
+      dimsLabel: '35 × 15,5 cm (alto por confirmar)',
+      l: 35,
+      w: 15.5,
+      h: 0,
+      qty: 50,
+      totalLabel: '525 USD',
+      url: 'https://qr.1688.com/s/u8hs8k6n',
+      imageUrl: 'img/idea-cinturon-luz-roja.jpg',
+    },
+    {
+      id: 'idea-torno',
+      name: 'Torno pulidor de uñas profesional recargable',
+      pitch: 'La herramienta de las manicuristas: torno recargable con cabezales.',
+      priceUsd: 9.7,
+      priceLabel: '9,70 USD',
+      dimsLabel: 'Caja: 17 × 7 × 21 cm',
+      l: 17,
+      w: 7,
+      h: 21,
+      qty: 50,
+      totalLabel: '485 USD',
+      url: 'https://qr.1688.com/s/ZOVRizSk',
+      imageUrl: 'img/idea-torno-unas.jpg',
+    },
+    {
+      id: 'idea-cerradura',
+      name: 'Cerradura inteligente con reconocimiento facial 3D y app Tuya',
+      pitch: 'Abre tu puerta con la cara, la huella o el móvil. La que piden los alquileres turísticos. Revisa tu puerta antes de pedir: te lo confirmamos en la revisión gratuita.',
+      priceUsd: 36,
+      priceLabel: '36 USD',
+      dimsLabel: 'Caja: 48 × 20 × 10 cm',
+      l: 48,
+      w: 20,
+      h: 10,
+      qty: 20,
+      totalLabel: '720 USD',
+      url: 'https://qr.1688.com/s/DB09bNZZ',
+      imageUrl: 'img/idea-cerradura-facial.jpg',
+    },
+    {
+      id: 'idea-flexometro',
+      name: 'Flexómetro con medidor láser de 60 metros',
+      pitch: 'Mide una casa sin dar un paso: distancia, área y volumen en la pantalla. Precisión declarada ±2 mm.',
+      priceUsd: 15,
+      priceLabel: '15 USD',
+      dimsLabel: 'Caja: 15 × 13 × 7 cm',
+      l: 15,
+      w: 13,
+      h: 7,
+      qty: 40,
+      totalLabel: '600 USD',
+      url: 'https://qr.1688.com/s/iBtFs2BE',
+      imageUrl: 'img/idea-flexometro-laser.jpg',
+    },
+    {
+      id: 'idea-wekome',
+      name: 'Cargador rápido 60W con pantalla Wekome',
+      pitch: 'La pantalla muestra la velocidad de carga en tiempo real. Confirma el tipo de enchufe para tu país en la revisión gratuita.',
+      priceUsd: 5.55,
+      priceLabel: '5,55 USD',
+      dimsLabel: 'Medidas de caja por confirmar',
+      l: 0,
+      w: 0,
+      h: 0,
+      qty: 100,
+      totalLabel: '555 USD',
+      url: 'https://qr.1688.com/s/kNaAF2Au',
+      imageUrl: 'img/idea-cargador-wekome.jpg',
+    },
+    {
+      id: 'idea-camara',
+      name: 'Mini cámara retro con pantalla abatible',
+      pitch: 'Te ves al grabarte: fotos retro, vídeo y filtros en el bolsillo.',
+      priceUsd: 8.3,
+      priceLabel: '8,30 USD',
+      dimsLabel: 'Caja: 5,3 × 3,6 × 3 cm',
+      l: 5.3,
+      w: 3.6,
+      h: 3,
+      qty: 60,
+      totalLabel: '500 USD',
+      url: 'https://qr.1688.com/s/kk1tnhs1',
+      imageUrl: 'img/idea-mini-camara-retro.jpg',
+    },
+  ];
+
+  function addOrMergeRowToSheet(item) {
     const sheet = getActiveSheet();
+    const normUrl = (item.url || '').trim().toLowerCase();
+    const normName = (item.name || '').trim().toLowerCase();
+    const existing = sheet.rows.find(
+      (r) =>
+        (normUrl && (r.url || '').trim().toLowerCase() === normUrl) ||
+        (normName && (r.name || '').trim().toLowerCase() === normName)
+    );
+
+    if (existing) {
+      existing.qty = (Number(existing.qty) || 0) + (Number(item.qty) || 0);
+      if (!existing.url && item.url) existing.url = item.url;
+      if (!existing.l && item.l) existing.l = item.l;
+      if (!existing.w && item.w) existing.w = item.w;
+      if (!existing.h && item.h) existing.h = item.h;
+    } else {
+      sheet.rows.push({
+        id: getNextRowId(sheet),
+        name: item.name,
+        url: item.url || '',
+        qty: item.qty || 1,
+        priceUsd: item.priceUsd || 0,
+        l: item.l || 0,
+        w: item.w || 0,
+        h: item.h || 0,
+        kg: item.kg || 0,
+        salePriceUsd: item.salePriceUsd || 0,
+      });
+    }
+
+    saveProjectState();
+    renderCalcRows();
+    recalculateAll();
+    document.getElementById('calculadora')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderIdeasCatalog() {
+    const grid = document.getElementById('ideas-grid');
+    if (!grid) return;
+
+    grid.innerHTML = IDEAS_CATALOG.map(
+      (item, idx) => `
+        <article class="glass-card idea-card">
+          <div class="idea-card-media">
+            <img src="${item.imageUrl}" alt="${escapeHtml(item.name)}" loading="lazy">
+          </div>
+          <div class="idea-card-body">
+            <h3 class="idea-card-title">${escapeHtml(item.name)}</h3>
+            <p class="idea-card-pitch">${escapeHtml(item.pitch)}</p>
+            <div class="idea-card-meta">
+              <span>Precio: <strong class="mono">${escapeHtml(item.priceLabel)}</strong></span>
+              <span class="idea-card-dims">${escapeHtml(item.dimsLabel)}</span>
+            </div>
+            <div class="idea-card-actions">
+              <button type="button" class="btn btn-primary" data-add-idea="${idx}">
+                Añadir ${item.qty} a mi hoja: ${escapeHtml(item.totalLabel)}
+              </button>
+              <a href="${item.url}" target="_blank" rel="noopener" class="idea-card-link">
+                Ver en 1688 →
+              </a>
+            </div>
+          </div>
+        </article>
+      `
+    ).join('');
+
+    grid.querySelectorAll('[data-add-idea]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = IDEAS_CATALOG[Number(btn.getAttribute('data-add-idea'))];
+        if (item) addOrMergeRowToSheet(item);
+      });
+    });
+  }
+
+  function addProductToProjectSheet(product) {
     const priceUsd =
       product.currency === 'USD'
         ? product.cost1688
@@ -938,8 +1105,7 @@
       ? Number((product.marketPriceCop / CONFIG.pricing.usdToCop).toFixed(2))
       : 0;
 
-    sheet.rows.push({
-      id: getNextRowId(sheet),
+    addOrMergeRowToSheet({
       name: product.name,
       url: product.url1688 || '',
       qty: 50,
@@ -950,10 +1116,6 @@
       kg: 0,
       salePriceUsd,
     });
-    saveProjectState();
-    renderCalcRows();
-    recalculateAll();
-    document.getElementById('calculadora')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   // ==========================================================================
@@ -1129,19 +1291,23 @@
 
     if (!pill || !drawer) return;
 
-    // En móvil, aparta el botón flotante mientras los 3 botones de la hoja están en pantalla
+    // En móvil, aparta el botón flotante mientras el CTA del hero o los 3 botones de la hoja están en pantalla
     const widgetRoot = pill.closest('.avatar-widget-root');
-    const sheetActions = document.querySelector('.sheet-actions');
-    if (widgetRoot && sheetActions && 'IntersectionObserver' in window) {
+    const guardedTargets = document.querySelectorAll('.hero-actions, .sheet-actions');
+    if (widgetRoot && guardedTargets.length && 'IntersectionObserver' in window) {
+      const visibleSet = new Set();
       const mobileTuckObserver = new IntersectionObserver(
         (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) visibleSet.add(e.target);
+            else visibleSet.delete(e.target);
+          });
           const isOpen = drawer.classList.contains('is-open');
-          const visible = entries.some((e) => e.isIntersecting);
-          widgetRoot.classList.toggle('is-tucked', visible && !isOpen);
+          widgetRoot.classList.toggle('is-tucked', visibleSet.size > 0 && !isOpen);
         },
         { threshold: 0.1 }
       );
-      mobileTuckObserver.observe(sheetActions);
+      guardedTargets.forEach((el) => mobileTuckObserver.observe(el));
     }
 
     function appendMsg(role, text, waText) {
@@ -1305,6 +1471,7 @@
     initLinks();
     initScrollReveals();
     initProjectSheet();
+    renderIdeasCatalog();
     renderExamples();
     initShortForm();
     initVirtualAssistant();
