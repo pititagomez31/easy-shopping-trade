@@ -351,6 +351,8 @@
     const totalUsd = subtotalUsd + serviceUsd + totalShipUsd;
     const estimatedProfitUsd = projectedRevenueUsd - totalUsd;
     const eurRate = CONFIG.pricing.eurToUsd || 1.08;
+    const subtotalEur = subtotalUsd / eurRate;
+    const serviceEur = serviceUsd / eurRate;
     const totalShipEur = totalShipUsd / eurRate;
     const totalEur = totalUsd / eurRate;
     const projectedRevenueEur = projectedRevenueUsd / eurRate;
@@ -360,8 +362,10 @@
       country,
       isSpain,
       subtotalUsd,
+      subtotalEur,
       tier,
       serviceUsd,
+      serviceEur,
       totalShipUsd,
       totalShipEur,
       totalCbm,
@@ -394,10 +398,14 @@
       `Hoja de proyecto: ${sheet.name}`,
       `País destino: ${t.country.label}`,
       '',
-      `Tu compra en 1688: ${t.subtotalUsd.toFixed(2)} USD`,
-      `Nuestro servicio (${t.tier.label}): ${t.serviceUsd.toFixed(2)} USD`,
       t.isSpain
-        ? `Transporte estimado (${t.totalBillableKg.toFixed(2)} kg fact.): ${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${t.totalShipUsd.toFixed(2)} USD)`
+        ? `Tu compra en 1688: ${formatMoney(t.subtotalEur, 'EUR', 'es-ES', 2)} (≈ ${t.subtotalUsd.toFixed(2)} USD)`
+        : `Tu compra en 1688: ${t.subtotalUsd.toFixed(2)} USD`,
+      t.isSpain
+        ? `Nuestro servicio (${t.tier.label}): ${formatMoney(t.serviceEur, 'EUR', 'es-ES', 2)} (≈ ${t.serviceUsd.toFixed(2)} USD)`
+        : `Nuestro servicio (${t.tier.label}): ${t.serviceUsd.toFixed(2)} USD`,
+      t.isSpain
+        ? `Transporte estimado (${t.totalBillableKg.toFixed(2)} kg fact.): ${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (≈ ${t.totalShipUsd.toFixed(2)} USD)`
         : `Transporte estimado (${t.totalCbm.toFixed(4)} m³): ${t.totalShipUsd.toFixed(2)} USD`,
       t.isSpain
         ? `TOTAL ESTIMADO EN TU PUERTA: ${formatMoney(t.totalEur, 'EUR', 'es-ES', 2)} (≈ ${t.totalUsd.toFixed(2)} USD)`
@@ -608,10 +616,18 @@
     const warningsEl = document.getElementById('mcalc-warnings');
 
     const spainNoteEl = document.getElementById('mcalc-spain-note');
+    const formatEurWithUsd = (eurVal, usdVal) =>
+      `${formatMoney(eurVal, 'EUR', 'es-ES', 2)} <span class="mcalc-usd-sub">(${formatUsd(usdVal)})</span>`;
 
-    if (goodsEl) goodsEl.textContent = formatUsd(t.subtotalUsd);
+    if (goodsEl) {
+      if (t.isSpain) goodsEl.innerHTML = formatEurWithUsd(t.subtotalEur, t.subtotalUsd);
+      else goodsEl.textContent = formatUsd(t.subtotalUsd);
+    }
     if (tierLabelEl) tierLabelEl.textContent = `Nuestro servicio (${t.tier.label})`;
-    if (serviceEl) serviceEl.textContent = formatUsd(t.serviceUsd);
+    if (serviceEl) {
+      if (t.isSpain) serviceEl.innerHTML = formatEurWithUsd(t.serviceEur, t.serviceUsd);
+      else serviceEl.textContent = formatUsd(t.serviceUsd);
+    }
     if (spaceLabelEl) {
       spaceLabelEl.textContent = t.isSpain
         ? 'Peso facturable (13 €/kg)'
@@ -623,9 +639,8 @@
         : `${t.totalCbm.toFixed(4)} m³`;
     }
     if (shipEl) {
-      shipEl.textContent = t.isSpain
-        ? `${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.totalShipUsd)})`
-        : formatUsd(t.totalShipUsd);
+      if (t.isSpain) shipEl.innerHTML = formatEurWithUsd(t.totalShipEur, t.totalShipUsd);
+      else shipEl.textContent = formatUsd(t.totalShipUsd);
     }
     if (totalUsdEl) {
       totalUsdEl.textContent = t.isSpain
@@ -734,8 +749,8 @@
         <tbody>${rowsHtml}</tbody>
       </table>
       <div class="ps-totals">
-        <p>Tu compra en 1688: <strong>${formatUsd(t.subtotalUsd)}</strong></p>
-        <p>Nuestro servicio (${t.tier.label}): <strong>${formatUsd(t.serviceUsd)}</strong></p>
+        <p>Tu compra en 1688: <strong>${t.isSpain ? `${formatMoney(t.subtotalEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.subtotalUsd)})` : formatUsd(t.subtotalUsd)}</strong></p>
+        <p>Nuestro servicio (${t.tier.label}): <strong>${t.isSpain ? `${formatMoney(t.serviceEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.serviceUsd)})` : formatUsd(t.serviceUsd)}</strong></p>
         <p>Transporte estimado (impuestos incluidos): <strong>${t.isSpain ? `${formatMoney(t.totalShipEur, 'EUR', 'es-ES', 2)} (${formatUsd(t.totalShipUsd)})` : formatUsd(t.totalShipUsd)}</strong></p>
         <h2>Total estimado en tu puerta: ${t.isSpain ? `${formatMoney(t.totalEur, 'EUR', 'es-ES', 2)} (≈ ${formatUsd(t.totalUsd)} USD)` : formatUsd(t.totalUsd)}</h2>
         ${t.isSpain ? '<p><small>Transporte España: 13 €/kg. Total convertido a USD con la tasa de la hoja.</small></p>' : ''}
@@ -1015,7 +1030,7 @@
       w: 3.6,
       h: 3,
       qty: 60,
-      totalLabel: '500 USD',
+      totalLabel: '498 USD',
       url: 'https://qr.1688.com/s/kk1tnhs1',
       imageUrl: 'img/idea-mini-camara-retro.jpg',
     },
